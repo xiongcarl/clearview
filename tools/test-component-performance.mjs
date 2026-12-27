@@ -24,7 +24,7 @@ try{
  ws=new WebSocket(`ws://127.0.0.1:${lines[0]}${lines[1]}`);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.executionContextCreated')contexts.push({sessionId:m.sessionId,...m.params.context});const p=pending.get(m.id);if(!p)return;clearTimeout(p.timer);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);};
  const browser=await send('Browser.getVersion'),{id}=await send('Extensions.loadUnpacked',{path:root});const popup=await attach(`chrome-extension://${id}/popup.html`);
  await ready(popup.sessionId,"!!document.querySelector('#enabled') && !document.querySelector('#enabled').disabled");const config=await evaluate(popup.sessionId,"chrome.runtime.sendMessage({type:'GET_SETTINGS'})");if(!config.ok||config.info.initializationError)throw Error(JSON.stringify(config));
- const start=performance.now(),page=await attach(url),s=page.sessionId;await send('Runtime.enable',{},s);await ready(s,"window.fixtureReady && refs['closed-host'].root.adoptedStyleSheets.some(s=>s.cssRules.length>100) && getComputedStyle(refs['closed-host'].root.querySelector('ins')).display==='none'");
+ const start=performance.now(),page=await attach(url),s=page.sessionId;await send('Runtime.enable',{},s);await ready(s,"window.fixtureReady && refs['closed-host'].root.adoptedStyleSheets.some(s=>s.cssRules.length>0) && getComputedStyle(refs['closed-host'].root.querySelector('ins')).display==='none'");
  const initialFilteringMs=performance.now()-start;
  let contextId;for(const context of contexts.filter(x=>x.sessionId===s && !x.auxData?.isDefault)){if(await evaluate(s,"typeof AdShieldShadows!=='undefined'",context.id)){contextId=context.id;break;}}if(!contextId)throw Error('Extension context unavailable');
  const parity=await evaluate(s,'('+selectorIndexFixture.toString()+')()',contextId);if(parity.mismatches?.length)throw Error('Selector parity '+JSON.stringify(parity));
@@ -33,7 +33,7 @@ try{
  const batches=[];
  for(let run=0;run<5;run++){
   await evaluate(s,`{window.batchStart=performance.now();window.batchPrefix='b${run}-';for(let i=0;i<150;i++)component(batchPrefix+i,i%2?'open':'closed');}`);
-  await ready(s,"Array.from({length:150},(_,i)=>refs[batchPrefix+i]).every(x=>x.root.adoptedStyleSheets.some(sheet=>sheet.cssRules.length>100) && getComputedStyle(x.root.querySelector('ins')).display==='none')");
+  await ready(s,"Array.from({length:150},(_,i)=>refs[batchPrefix+i]).every(x=>x.root.adoptedStyleSheets.some(sheet=>sheet.cssRules.length>0) && getComputedStyle(x.root.querySelector('ins')).display==='none')");
   batches.push(await evaluate(s,"({elapsedMs:performance.now()-batchStart,normalVisible:Array.from({length:150},(_,i)=>refs[batchPrefix+i]).filter(x=>getComputedStyle(x.root.querySelector('#safe')).display!=='none').length})"));
   if(run<4)await evaluate(s,"{for(let i=0;i<150;i++){refs[batchPrefix+i].host.remove();delete refs[batchPrefix+i];}} ");await sleep(1800);
  }
@@ -44,3 +44,4 @@ try{
  const out={label,browser:browser.product,extensionVersion:JSON.parse(await readFile(path.join(root,'manifest.json'),'utf8')).version,sourceSHA256:crypto.createHash('sha256').update(await readFile(path.join(root,'shadow-filtering.js'))).digest('hex'),settings:config.settings,parity,initialFilteringMs,batches,batchStats,batchLongTasks,idleStats,idleLongTasks};
  await writeFile(path.join(dir,label+'.json'),JSON.stringify(out,null,2)+'\n');console.log(JSON.stringify(out));
 }finally{ws?.close();child.kill('SIGTERM');server.close();}
+process.exit(0); // A lingering Chrome helper can hold the pipe open.

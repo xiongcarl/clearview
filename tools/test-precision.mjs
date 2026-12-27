@@ -48,11 +48,11 @@ try{
  await until(s,"document.readyState==='complete' && !!window.component");await sleep(1800);
  const visible=(selector,shadow=false)=>evaluate(s,`getComputedStyle(${shadow?'window.component':'document'}.querySelector(${JSON.stringify(selector)})).display!=='none'`);
  for(const shadow of [false,true]){
-  for(const name of ['embed-adsense','embed-doubleclick','embed-a9','sticky','existing'])check(`${shadow?'Component':'Document'} hides ad ${name}`,await visible('#'+name,shadow),false);
+  for(const name of ['embed-adsense','embed-doubleclick','embed-a9','sticky','existing'])check(`${shadow?'Component leaves generic match':'Document hides ad'} ${name}`,await visible('#'+name,shadow),shadow); // Generic list selectors do not enter components.
   for(const name of ['safe-embed','safe-video','safe-sticky','product','product-background','article'])check(`${shadow?'Component':'Document'} preserves content ${name}`,await visible('#'+name,shadow),true);
  }
  await evaluate(s,`for(const scope of [document.body,component]){const el=document.createElement('amp-embed');el.id='late';el.setAttribute('type','doubleclick');el.textContent='Late ad';scope.append(el);}`);await sleep(300);
- for(const shadow of [false,true])check('Late ad hidden '+shadow,await visible('#late',shadow),false);
+ for(const shadow of [false,true])check(shadow?'Late generic match in a component is left alone':'Late ad hidden',await visible('#late',shadow),shadow);
  await evaluate(s,"document.querySelector('#late').setAttribute('type','custom-content');component.querySelector('#late').setAttribute('type','custom-content')");await sleep(300);
  for(const shadow of [false,true])check('Reused content restored '+shadow,await visible('#late',shadow),true);
  const request=route=>evaluate(s,`fetch(${JSON.stringify(`http://normal.example.test:${port}`)}+${JSON.stringify(route)}).then(r=>r.text()).catch(()=>'BLOCKED')`);
@@ -62,12 +62,14 @@ try{
  for(const route of ['/api/preview?file=/ads/ads.js','/api/preview?file=/widget/ads.js','/api/preview?file=/pagead.js','/ads/ads.json','/ads/ads.js.map','/widget/ads.settings.js','/normal-helper.js'])check('Preserves neighboring endpoint '+route,await request(route),'resource-ok');
  const match=await evaluate(popup.sessionId,`chrome.declarativeNetRequest.testMatchOutcome({url:'http://normal.example.test:${port}/ads/ads.js',type:'main_frame'})`);
  check('Navigation exception retains priority',match.matchedRules.some(x=>x.ruleId===10008),true);
+ // The browser applies the generic stylesheet at page start: settings that lift it need a reload.
+ const reload=async()=>{await send('Page.reload',{},s);await sleep(300);await until(s,"document.readyState==='complete' && !!window.component");await sleep(900);};
  for(const value of [{compatSites:['normal.example.test']},{whitelist:['normal.example.test']},{enabled:false},{webFilters:{...defaults.webFilters,easylist:false}}]){
-  await settings(value);await sleep(900);
+  await settings(value);await reload();
   for(const shadow of [false,true])check('Exception restores new cosmetic '+JSON.stringify(value)+' '+shadow,await visible('#embed-adsense',shadow),true);
   check('Exception restores local network path '+JSON.stringify(value),await request('/widget/ads.js'),'resource-ok');
  }
- await settings({});await sleep(900);check('Resume restores ad hiding',await visible('#embed-adsense'),false);
+ await settings({});await reload();check('Resume restores ad hiding',await visible('#embed-adsense'),false);
  // Respect upstream generic-hide exceptions, including inside components.
  await send('Page.navigate',{url:`http://ondemandkorea.com:${port}/`},s);await until(s,"location.hostname==='ondemandkorea.com' && !!window.component");await sleep(1500);
  for(const shadow of [false,true])check('Upstream exception retains priority '+shadow,await visible('#embed-adsense',shadow),true);

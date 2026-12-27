@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {preprocess} from './filter-preprocess.mjs';
 import {compileCosmetics} from './cosmetic-compiler.mjs';
 import {encodeFixIndex} from './fix-index.mjs';
+import {pageScriptlet,pageScriptletSource,pageScriptletNames} from './page-scriptlets.mjs';
 import vm from 'node:vm';
 const dependency=process.env.AD_SHIELD_DEPENDENCIES;
 const load=name=>import(dependency ? new URL(name+'/dist/index.js',dependency).href : name);
@@ -19,7 +20,9 @@ const includes={};for(const file of await readdir(new URL('data/filters/',root))
 const ids=['easylist','easyprivacy','chinese','annoyances','fixes'];
 const plain=x=>x.length<=253 && x.split('.').every(y=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(y));
 const valid=x=>plain(x) || (x.endsWith('.*') && plain(x.slice(0,-2)));
-const scope=raw=>{const values=raw?raw.split(','):[];if(values.some(x=>!valid(x.replace(/^~/,''))))throw new Error('Unsupported scope');return {include:values.filter(x=>!x.startsWith('~')),exclude:values.filter(x=>x.startsWith('~')).map(x=>x.slice(1))};};
+// "site.com>>" (frames below that site) and /regex/ entries have no counterpart here. The other sites
+// a rule names still get it; a rule left without any site, or with an unknown exclusion, is skipped.
+const scope=raw=>{const all=raw?raw.split(','):[];const values=all.filter(x=>valid(x.replace(/^~/,'')));if(all.some(x=>x.startsWith('~') && !values.includes(x)) || (all.some(x=>!x.startsWith('~')) && !values.some(x=>!x.startsWith('~'))))throw new Error('Unsupported scope');return {include:values.filter(x=>!x.startsWith('~')),exclude:values.filter(x=>x.startsWith('~')).map(x=>x.slice(1))};};
 // uBO scriptlets that AdGuard Scriptlets 2.5.1 implements under another name or argument
 // order. Only forms whose meaning is identical are mapped; anything else stays skipped.
 function uboEquivalent(name,args){
@@ -29,7 +32,10 @@ function uboEquivalent(name,args){
     case 'ubo-rpnt':case 'ubo-trusted-rpnt':case 'ubo-trusted-replace-node-text':{
       // uBO: node, pattern, replacement[, 'condition', text][, 'quitAfter', n]
       const [node,pattern,replacement='',...rest]=args;const extra=pairs(rest);
-      if(!node || !pattern || !extra || Object.keys(extra).some(k=>!['condition','quitAfter'].includes(k)))return null;
+      // sedCount stops after n matching nodes. With a literal pattern long enough to name one
+      // script the result is the same without it; a regex such as /^/ would hit every script.
+      if(!node || !pattern || !extra || Object.keys(extra).some(k=>!['condition','quitAfter','sedCount'].includes(k)))return null;
+      if(extra.sedCount && (/^\/.+\/[a-z]*$/.test(pattern) || pattern.length<12))return null;
       return {name:'trusted-replace-node-text',args:[node,extra.condition || pattern,pattern,replacement]};
     }
     case 'ubo-trusted-replace-argument':{
@@ -47,16 +53,18 @@ function uboEquivalent(name,args){
     case 'ubo-trusted-set-attr':return args.length===3?{name:'trusted-set-attr',args}:null;
     case 'ubo-trusted-suppress-native-method':return args.length>=2 && args.length<=4?{name:'trusted-suppress-native-method',args}:null;
     case 'ubo-trusted-replace-outbound-text':return args.length>=2 && args.length<=3?{name:'trusted-replace-outbound-text',args}:null;
+    case 'ubo-nobab':return args.length?null:{name:'prevent-bab',args};
     case 'ubo-prevent-xhr':case 'ubo-trusted-prevent-xhr':return args.length===1?{name:'prevent-xhr',args}:null;
     case 'ubo-trusted-prevent-fetch':return args.length===1?{name:'prevent-fetch',args}:null;
   }
   return null;
 }
-const extended={};const records=[];const functions=new Map();let skippedScriptlets=0,skippedExtended=0,removalRules=0,mappedPrune=0;const skippedReasons={};
+const extended={};const records=[];const functions=new Map();let skippedScriptlets=0,skippedExtended=0,removalRules=0,mappedPrune=0,pageRules=0;const skippedReasons={};
 for(const id of ids){
   const text=await readFile(new URL(`data/filters/${id}.txt`,root),'utf8');
   const lines=id==='fixes'?preprocess(text,includes):text.split(/\r?\n/);const compiled=compileCosmetics(lines,context.AdShield);extended[id]=compiled.extended;skippedExtended+=compiled.unsupportedExtended;
   for(const line of lines){
+    if(line.startsWith('!'))continue;
     const match=line.match(/^(.*?)#(@?)(\??)#(.+)$/) || line.match(/^(.*?)#(@?)%#()(\/\/scriptlet\(.+)$/);if(!match)continue;
     const [,raw,exception,forced,selector]=match;
     if(/(?:^\+js\(|^\/\/scriptlet\()/i.test(selector)){
@@ -79,6 +87,9 @@ for(const id of ids){
           const code=String(fn);if(functions.has(fn.name) && functions.get(fn.name)!==code)throw new Error('Conflicting scriptlet implementation');functions.set(fn.name,code);
           records.push({...sc,exception:!!exception,name:pruneName,implementation:fn.name,args:[rawArgs[1],pair.needles,pair.value]});mappedPrune++;continue;
         }
+        const own=pageScriptlet(pruneName,rawArgs.slice(1));
+        if(own===null)throw new Error('Unsupported scriptlet '+pruneName);
+        if(own){records.push({...sc,exception:!!exception,name:pruneName,...own});pageRules++;continue;}
         for(const converted of convertScriptletToAdg(original)){
           const ast=CosmeticRuleParser.parse(converted);const args=ast.body.children[0].children.map(x=>QuoteUtils.removeQuotesAndUnescape(x.value));if(args.length!==original.body.children[0].children.length)throw new Error('Lossy argument conversion omitted');
           // A uBO named pair passed through as positional arguments would be read as data (e.g. a required property literally named "propsToMatch").
@@ -127,13 +138,13 @@ for(const record of records){
     (bucket.keys[key] ||= []).push(index);
   }
 }
-const library=`/* AdGuard Scriptlets 2.5.1 and Clearview. GPL v3; sources in vendor/source/. */\n(()=>{\n'use strict';\nconst exceptions=${JSON.stringify(exceptions)};\nconst implementations={${[...functions].filter(([name])=>usedImplementations.has(name)).map(([name,fn])=>JSON.stringify(name)+':'+fn).join(',\n')}};\nObject.defineProperty(globalThis,'__clearviewFixes',{configurable:true,value(keys,records){\nconst host=location.hostname.toLowerCase().replace(/\\.$/,'');\nconst suffix=globalThis.AdShieldDomainUtils.getPublicSuffix(host,{allowPrivateDomains:false}) || '';\nconst entity=suffix && host.length>suffix.length?host.slice(0,-suffix.length-1):'';\nconst own=[...host.split('.').map((_,i,a)=>a.slice(i).join('.')),...(entity?entity.split('.').map((_,i,a)=>a.slice(i).join('.')+'.*'):[])];\nconst candidates=[...new Set(own.flatMap(key=>keys[key] || []))];\nif(!candidates.length)return;\nconst listed=x=>x.endsWith('.*')?(entity===x.slice(0,-2) || entity.endsWith('.'+x.slice(0,-2))):(host===x || host.endsWith('.'+x));\nconst excluded=exceptions.filter(entry=>(!entry.include.length || entry.include.some(listed)) && !entry.exclude.some(listed));\nfor(const i of candidates){const [name,implementation,args,exclude]=records[i];if(exclude.some(listed) || excluded.some(x=>x.all || (x.implementation===implementation && JSON.stringify(x.args)===JSON.stringify(args))))continue;try{implementations[implementation]({name,args,engine:'extension',version:'2.5.1',verbose:false,domainName:host,uniqueId:'ad-shield-4'},args);}catch(error){console.debug('Clearview site fix:',name,error.message);}}\n}});\n})();\n`;
+const library=`/* AdGuard Scriptlets 2.5.1 and Clearview. GPL v3; sources in vendor/source/. */\n(()=>{\n'use strict';\nconst exceptions=${JSON.stringify(exceptions)};\nconst implementations={${[...functions].filter(([name])=>usedImplementations.has(name)).map(([name,fn])=>JSON.stringify(name)+':'+fn).join(',\n')},\n...${pageScriptletSource}};\nObject.defineProperty(globalThis,'__clearviewFixes',{configurable:true,value(keys,records){\nconst host=location.hostname.toLowerCase().replace(/\\.$/,'');\nconst suffix=globalThis.AdShieldDomainUtils.getPublicSuffix(host,{allowPrivateDomains:false}) || '';\nconst entity=suffix && host.length>suffix.length?host.slice(0,-suffix.length-1):'';\nconst own=[...host.split('.').map((_,i,a)=>a.slice(i).join('.')),...(entity?entity.split('.').map((_,i,a)=>a.slice(i).join('.')+'.*'):[])];\nconst candidates=[...new Set(own.flatMap(key=>keys[key] || []))];\nif(!candidates.length)return;\nconst listed=x=>x.endsWith('.*')?(entity===x.slice(0,-2) || entity.endsWith('.'+x.slice(0,-2))):(host===x || host.endsWith('.'+x));\nconst excluded=exceptions.filter(entry=>(!entry.include.length || entry.include.some(listed)) && !entry.exclude.some(listed));\nfor(const i of candidates){const [name,implementation,args,exclude]=records[i];if(exclude.some(listed) || excluded.some(x=>x.all || (x.implementation===implementation && JSON.stringify(x.args)===JSON.stringify(args))))continue;try{implementations[implementation]({name,args,engine:'extension',version:'2.5.1',verbose:false,domainName:host,uniqueId:'ad-shield-4'},args);}catch(error){console.debug('Clearview site fix:',name,error.message);}}\n}});\n})();\n`;
 await mkdir(new URL('fixes/',root),{recursive:true});
 await writeFile(new URL('fixes/lib.js',root),library);
 for(let i=0;i<FIX_SHARDS;i++)await writeFile(new URL(`fixes/data-${i}.js`,root),`globalThis.__clearviewFixes?.(${JSON.stringify(buckets[i].keys)},${JSON.stringify(buckets[i].records)});\n`);
 await mkdir(new URL('data/engine/',root),{recursive:true});
 await writeFile(new URL('data/engine/fix-index.json',root),JSON.stringify(Buffer.from(encodeFixIndex(Object.keys(fixKeys),FIX_SHARDS)).toString('base64'))+'\n');
 await writeFile(new URL('data/extended-cosmetics.json',root),JSON.stringify(extended)+'\n');
-const meta={source:'https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt',sha256:createHash('sha256').update((await readFile(new URL('data/filters/fixes.txt',root),'utf8'))+JSON.stringify(Object.entries(includes).sort())).digest('hex'),scriptletRules:records.filter(x=>!x.exception).length,removalRules,mappedPrune,styleRules:Object.values(extended).reduce((n,x)=>n+x.styles.filter(e=>!e.exception).length,0),scriptletExceptions:exceptions.length,scriptletImplementations:functions.size,skippedScriptlets,skippedReasons,extendedRules:Object.values(extended).reduce((n,x)=>n+x.entries.filter(e=>!e.exception).length,0),skippedExtended};
+const meta={source:'https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt',sha256:createHash('sha256').update((await readFile(new URL('data/filters/fixes.txt',root),'utf8'))+JSON.stringify(Object.entries(includes).sort())).digest('hex'),scriptletRules:records.filter(x=>!x.exception).length,removalRules,mappedPrune,pageRules,styleRules:Object.values(extended).reduce((n,x)=>n+x.styles.filter(e=>!e.exception).length,0),scriptletExceptions:exceptions.length,scriptletImplementations:functions.size,skippedScriptlets,skippedReasons,extendedRules:Object.values(extended).reduce((n,x)=>n+x.entries.filter(e=>!e.exception).length,0),skippedExtended};
 await writeFile(new URL('data/advanced-meta.json',root),JSON.stringify(meta)+'\n');
 console.log(meta);

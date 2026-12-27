@@ -17,9 +17,11 @@ const backup=path.join(root,'.previous-web-lists');
 // the latest anti-adblock repairs; privacy adds tracker rules not in EasyPrivacy.
 const EXTRA_FIXES=['unbreak.txt','quick-fixes.txt','privacy.txt'];
 const definitions=[['easylist','https://easylist.to/easylist/easylist.txt'],['easyprivacy','https://easylist.to/easylist/easyprivacy.txt'],['chinese','https://filters.adtidy.org/extension/chromium/filters/224.txt'],['annoyances','https://easylist-downloads.adblockplus.org/fanboy-annoyance.txt'],['fixes','https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt']];
+// A guard against a runaway download. The largest source passed 6 MB in December 2026.
+const MAX_BYTES=16000000;
 // The list hosts stall now and then; a stalled transfer is retried before giving up.
 async function download(url){for(let attempt=1;;attempt++){try{return await downloadOnce(url);}catch(error){if(attempt>=4 || !/Timeout|fetch failed|terminated/i.test(error.name+' '+error.message))throw error;console.log('重試下載：'+url);}}}
-async function downloadOnce(url){const response=await fetch(url,{signal:AbortSignal.timeout(60000),redirect:'error'});if(!response.ok)throw new Error('Source HTTP '+response.status);const reader=response.body.getReader();let size=0,chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>6000000){await reader.cancel();throw new Error('Source too large');}chunks.push(value);}return Buffer.concat(chunks).toString('utf8');}
+async function downloadOnce(url){const response=await fetch(url,{signal:AbortSignal.timeout(60000),redirect:'error'});if(!response.ok)throw new Error('Source HTTP '+response.status);const reader=response.body.getReader();let size=0,chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>MAX_BYTES){await reader.cancel();throw new Error('Source too large');}chunks.push(value);}return Buffer.concat(chunks).toString('utf8');}
 const committed=[];let oldBackupMoved=false;
 try{
   // The stage mirrors the repository: extension/ for the data the builders rewrite, tools/ for the builders.
@@ -50,7 +52,8 @@ try{
       await mkdir(path.dirname(path.join(backup,name)),{recursive:true});await rename(path.join(ext,name),path.join(backup,name));
       committed.push(name);await rename(path.join(stageExt,name),path.join(ext,name));
     }
-    await rm(backup+'.older',{recursive:true,force:true});console.log('清單已更新。請到 chrome://extensions 重新載入插件及網頁；前一版保存在 .previous-web-lists。');
+    // Git holds the previous lists; the copy only served to undo a failed swap.
+    await rm(backup+'.older',{recursive:true,force:true});await rm(backup,{recursive:true,force:true});console.log('清單已更新。請到 chrome://extensions 重新載入插件及網頁；前一版可由 git 還原。');
   }
 }catch(error){
   for(const name of committed.slice().reverse()){await rm(path.join(ext,name),{recursive:true,force:true});await rename(path.join(backup,name),path.join(ext,name));}

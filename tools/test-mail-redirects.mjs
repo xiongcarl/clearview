@@ -77,3 +77,4 @@ try{
  console.log(`${results.filter(x=>x.pass).length}/${results.length} mail redirect checks passed.`);
  ws?.close();for(const p of pending.values())clearTimeout(p.timer);child.kill();server.closeAllConnections();server.close();
 }
+process.exit(0); // A lingering Chrome helper can hold the pipe open.

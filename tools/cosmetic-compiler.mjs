@@ -62,8 +62,9 @@ export function compileCosmetics(lines,A){
     const match=line.match(/^(.*?)#(@?)(\??)#(.+)$/);if(!match)continue;
     const [,scope,exception,forced,selector]=match;
     if(/^(?:\+js\(|\/\/scriptlet\()/i.test(selector))continue;
-    const values=scope?scope.split(','):[];
-    if(values.some(x=>!A.validDomain(x.replace(/^~/,'')) && !(x.endsWith('.*') && A.validDomain(x.replace(/^~/,'').slice(0,-2))))){unsupportedCosmetic++;continue;}
+    // Entries this engine cannot express (regex, "site>>") are left out when other sites remain.
+    const all=scope?scope.split(','):[],values=all.filter(x=>A.validDomain(x.replace(/^~/,'')) || (x.endsWith('.*') && A.validDomain(x.replace(/^~/,'').slice(0,-2))));
+    if(all.some(x=>x.startsWith('~') && !values.includes(x)) || (all.some(x=>!x.startsWith('~')) && !values.some(x=>!x.startsWith('~')))){unsupportedCosmetic++;continue;}
     const include=values.filter(x=>!x.startsWith('~')),exclude=values.filter(x=>x.startsWith('~')).map(x=>x.slice(1));
     // selector:style(declarations) restyles instead of hiding; lists use it to undo what a
     // site does when it detects blocking (locked scrolling, blurred text, reserved gaps).

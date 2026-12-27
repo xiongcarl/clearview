@@ -44,6 +44,7 @@ main>.fold+.fold{margin-top:-12px}
 
 /* Site controls in a composer-style box. */
 .composer{padding:8px;border:1px solid var(--line-strong);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow)}
+.composer>.wide{margin-top:6px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .tile{position:relative;display:grid;justify-items:start;justify-content:stretch;align-content:start;gap:10px;padding:12px 12px 11px;border:0;border-radius:13px;background:var(--surface-2);color:var(--text);font-weight:450;font-size:13px;text-align:left}
 .tile svg{width:20px;height:20px;color:var(--accent-ink)}

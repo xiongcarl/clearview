@@ -160,30 +160,6 @@ cheatsquad.gg##.tooltip::after
 updown.link##+js(nano-stb, startDownload, 8000)
 cheatsquad.gg,updown.link##+js(nostif, offsetHeight)
 
-! https://github.com/uBlockOrigin/uAssets/issues/7273#issuecomment-966551769
-@@||work.ink^$ghide
-*$frame,redirect-rule=noopframe,domain=work.ink
-! https://zodhacks.com/pet-simulator-x-saza-hub-easter/ timer
-*$script,domain=work.ink,redirect-rule=noopjs
-@@||work.ink^$xhr,1p
-! https://www.reddit.com/r/uBlockOrigin/comments/zu2myx/
-workink.click##+js(no-fetch-if, cloudfront)
-work.ink##.no-overlay
-! https://github.com/uBlockOrigin/uAssets/issues/14676
-work.ink##+js(ra, href, [href*="jump"], stay)
-@@||cdn.thisiswaldo.com/static/js/$script,domain=work.ink
-@@||doubleverify.com^$xhr,domain=work.ink
-workink.click##+js(nowoif, !direct)
-work.ink##+js(nosiif, a0b)
-work.ink##+js(no-fetch-if, /outbrain|criteo|thisiswaldo|media\.net|ohbayersbur|adligature|quantserve|srvtrck|\.css|\.js/)
-work.ink##+js(no-fetch-if, mode:no-cors)
-work.ink##+js(nostif, , 2000-5000)
-work.ink##div[id^="bsa-zone_"]
-work.ink##ins.adsbygoogle
-work.ink##body > div:has(> a#link)
-work.ink##.opera-container:style(visibility: collapse !important;)
-work.ink##img[alt="Buff Banner"]:style(visibility: collapse !important;)
-
 ! https://github.com/uBlockOrigin/uAssets/issues/27698
 ||cdn.work.ink/js/redirect.js
 
@@ -687,7 +663,6 @@ bombuj.*##+js(rpnt, script, var debounceTimer;, `window.addEventListener("load",
 ! https://github.com/uBlockOrigin/uAssets/issues/14423
 fcportables.com##+js(set, adsClasses, undefined)
 fcportables.com##+js(set, gsecs, 0)
-fcportables.com##+js(rmnt, script, ai_adb)
 
 ! https://forums.lanik.us/viewtopic.php?f=90&t=40441
 ! https://github.com/uBlockOrigin/uAssets/issues/5223
@@ -1348,6 +1323,7 @@ tandess.com##+js(nostif, detectAdblock)
 ||tandess.com/music/files/detectAdblock.js
 
 ! https://github.com/uBlockOrigin/uAssets/issues/22421
+leagueofgraphs.com##+js(rmnt, script, lolgAdblockWall)
 leagueofgraphs.com##+js(nostif, adblock)
 leagueofgraphs.com##.adbox
 
@@ -2842,6 +2818,8 @@ moneycontrol.com##.sponsor_ad_bg_slider
 
 ! https://github.com/uBlockOrigin/uAssets/issues/24807
 @@||filespace.com^$ghide
+filespace.com##+js(set, HTMLScriptElement.prototype.onerror, undefined)
+filespace.com##+js(rmnt, script, adetect)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/24344
 avxhm.se##[data-localize]:has(a[href^="https://icerbox.com/"])
@@ -3152,9 +3130,6 @@ animesaturn.cx##+js(rmnt, script, '{delete window[')
 ! https://github.com/uBlockOrigin/uAssets/issues/29372
 advertape.net,advtpe.com,strcloud.in,streamta.site,streamtape.*,tapepops.com,watchadsontape.com##.play-overlay
 advertape.net,advtpe.com,strcloud.in,streamta.site,streamtape.*,tapepops.com,watchadsontape.com##+js(rpnt, script, /\$\(['"]\.play-overlay['"]\)\.click.+/s, document.getElementById("mainvideo").src=srclink;player.currentTrack=0;})}), condition, srclink)
-
-! https://github.com/uBlockOrigin/uAssets/issues/25288
-ilforumdeibrutti.is##+js(nostif, AdBlock)
 
 ! https://www.reddit.com/r/uBlockOrigin/comments/1fdrml9/ad_blocker_detected_on_the_following_website/
 ttsfree.com##+js(acs, document.getElementById, adblock)
@@ -4167,6 +4142,7 @@ tab-maker.com##+js(no-fetch-if, googletagmanager, length:10)
 netflix.com##+js(json-prune, result.adverts)
 ! https://github.com/uBlockOrigin/uAssets/issues/29689
 netflix.com##+js(json-prune, data.pinotPausedPlaybackPage)
+netflix.com##+js(json-prune-fetch-response, data.pinotPlaymodePausePageV2, , propsToMatch, /graphql)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/26594
 worldpopulationreview.com###top_ad_container + div:style(padding-top: 4rem !important;)

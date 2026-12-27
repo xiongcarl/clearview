@@ -1,13 +1,13 @@
 [
   {
     "id": "easylist",
-    "cosmeticRules": 24082,
-    "cosmeticExceptions": 340,
-    "extendedRules": 292,
+    "cosmeticRules": 24276,
+    "cosmeticExceptions": 343,
+    "extendedRules": 303,
     "hidingExceptions": 153,
     "hidingCancellations": 0,
-    "unsupportedCosmetic": 51,
-    "unsupportedExtended": 1,
+    "unsupportedCosmetic": 56,
+    "unsupportedExtended": 2,
     "unsupportedExceptions": 14
   },
   {
@@ -23,34 +23,34 @@
   },
   {
     "id": "chinese",
-    "cosmeticRules": 7463,
-    "cosmeticExceptions": 251,
+    "cosmeticRules": 7501,
+    "cosmeticExceptions": 250,
     "extendedRules": 273,
     "hidingExceptions": 194,
     "hidingCancellations": 2,
     "unsupportedCosmetic": 51,
     "unsupportedExtended": 0,
-    "unsupportedExceptions": 10
+    "unsupportedExceptions": 11
   },
   {
     "id": "annoyances",
-    "cosmeticRules": 44404,
+    "cosmeticRules": 44643,
     "cosmeticExceptions": 529,
-    "extendedRules": 400,
-    "hidingExceptions": 61,
+    "extendedRules": 403,
+    "hidingExceptions": 59,
     "hidingCancellations": 0,
-    "unsupportedCosmetic": 4,
+    "unsupportedCosmetic": 2,
     "unsupportedExtended": 0,
     "unsupportedExceptions": 0
   },
   {
     "id": "fixes",
-    "cosmeticRules": 5993,
-    "cosmeticExceptions": 370,
-    "extendedRules": 461,
-    "hidingExceptions": 872,
+    "cosmeticRules": 5968,
+    "cosmeticExceptions": 366,
+    "extendedRules": 464,
+    "hidingExceptions": 865,
     "hidingCancellations": 2,
-    "unsupportedCosmetic": 272,
+    "unsupportedCosmetic": 263,
     "unsupportedExtended": 137,
     "unsupportedExceptions": 12
   }

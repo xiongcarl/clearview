@@ -746,6 +746,12 @@
  "popup_total": {
   "message": "累计"
  },
+ "popup_undo_done": {
+  "message": "已恢复显示。"
+ },
+ "popup_undo_hide": {
+  "message": "复原上次隐藏的元素（此网站共 $1 个）"
+ },
  "popup_update_done": {
   "message": "清单更新完成。自定义规则与白名单已保留。"
  },

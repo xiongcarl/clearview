@@ -15,8 +15,11 @@ const excepted=new Set();
 for(const id of ids)for(const entry of [...database[id].entries,...(extended[id]?.entries || [])])if(entry.exception)excepted.add(entry.selector);
 const shards=Array.from({length:SHARDS},()=>({}));const add=(key,record)=>{(shards[shardOf(key)][key] ||= []).push(record);};
 const generic={},conditional={},globalExceptions={},cancelled={},offKeys=new Set();const globalOff={};
+// Sites a list switches generic hiding off for, as plain domains: known before the first visit.
+// Entity keys (site.*) and rules with exclusions still need the visited address; see learnHost.
+const offHosts={};
 for(const id of ids){
-  const css=new Set();conditional[id]=[];globalExceptions[id]=[];cancelled[id]=[];globalOff[id]=[];
+  const css=new Set();conditional[id]=[];globalExceptions[id]=[];cancelled[id]=[];globalOff[id]=[];offHosts[id]=new Set();
   for(const {selector,include,exclude,exception} of database[id].entries){
     if(exception){if(include.length)for(const key of include)add(key,[id,1,selector,exclude]);else globalExceptions[id].push({selector,exclude});continue;}
     if(include.length){for(const key of include)add(key,[id,0,selector,exclude]);continue;}
@@ -27,7 +30,7 @@ for(const id of ids){
     const record={key:off.key,host:off.host,include:off.include || [],exclude:off.exclude || [],generic:off.generic,specific:off.specific,all:off.all};
     const scope=off.host?[off.host]:off.include || [];
     if(!scope.length){globalOff[id].push(record);continue;}
-    for(const key of scope){add(key,[id,2,record]);if(off.generic!==false)offKeys.add(key);}
+    for(const key of scope){add(key,[id,2,record]);if(off.generic!==false){offKeys.add(key);if((off.generic ?? true) && !key.endsWith('.*') && !record.exclude.length && (!off.host || !record.include.length))offHosts[id].add(key);}}
   }
   generic[id]=css;
 }
@@ -38,7 +41,7 @@ for(const group of coverage.cosmetic)if(!group.hosts.length)for(const selector o
 const out=new URL('data/engine/',root);await rm(new URL('s/',out),{recursive:true,force:true});await mkdir(new URL('s/',out),{recursive:true});
 const counts={};
 for(const [id,css] of Object.entries(generic)){counts[id]=css.size;await writeFile(new URL(`generic-${id}.css`,out),writeGenericCss(css));}
-await writeFile(new URL('meta.json',out),JSON.stringify({shards:SHARDS,lists:ids,conditional,globalExceptions,globalOff,cancelled,offKeys:[...offKeys].sort()}));
+await writeFile(new URL('meta.json',out),JSON.stringify({shards:SHARDS,lists:ids,conditional,globalExceptions,globalOff,cancelled,offKeys:[...offKeys].sort(),offHosts:Object.fromEntries(Object.entries(offHosts).map(([id,set])=>[id,[...set].filter(key=>!database[id].genericOff.some(x=>x.badfilter && database[id].genericOff.some(y=>y.key===x.key && (y.host===key || y.include?.includes(key))))).sort()]))}));
 for(let i=0;i<SHARDS;i++)await writeFile(new URL(`s/${i}.json`,out),JSON.stringify(shards[i]));
 // Rule IDs that do anything but block; almost every rule blocks, so the rest is the default.
 const actions=await json('data/web-actions.json');

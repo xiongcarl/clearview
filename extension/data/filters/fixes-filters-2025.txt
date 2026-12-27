@@ -437,7 +437,7 @@ pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,pow
 pouvideo.*,povvideo.*,povvldeo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*##+js(aopw, Fingerprint2)
 pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*##+js(nano-stb, grecaptcha.ready, *)
 pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*##+js(nostif, test.remove, 100)
-pouvideo.*,povvideo.*,povvldeo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*,powstreen.*##+js(nowoif)
+pouvideo.*,povvideo.*,povvldeo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*,powstreen.*,powwideo.org##+js(nowoif)
 pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*##+js(set, isAdb, false)
 pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*##[src^="/ben/mgnat.html?"]
 pouvideo.*,povvideo.*,povw1deo.*,povwideo.*,powv1deo.*,powvibeo.*,powvideo.*,powvldeo.*###embed
@@ -448,6 +448,7 @@ ext=$script,1p,domain=pouvideo.*|povvideo.*|povw1deo.*|povwideo.*|powv1deo.*|pow
 *$frame,3p,denyallow=google.com,domain=pouvideo.*|povvideo.*|povw1deo.*|powvibeo.*|povwideo.*|powv1deo.*|powvideo.*|powvldeo.*|povvldeo.*|powcloud.*
 *$script,3p,denyallow=googleapis.com|google.com|gstatic.com,domain=povvldeo.*|povvldeo.lol|powcloud.*
 @@player*.html$frame,1p,domain=pouvideo.*|povvideo.*|povw1deo.*|powvibeo.*|povwideo.*|powv1deo.*|powvideo.*|powvldeo.*
+||povvvverz.one/dirpod.ha
 ||wontent.powvideo.net^
 ||zontent.powvideo.net^
 ||powcloud.*/js/hpu.js
@@ -636,7 +637,7 @@ player.pl##div.adsbygoogle.prebid.adocean.ado.ad.ads.advert.banner.reklama.linkS
 @@||tvn.hit.gemius.pl^$xhr,domain=player.pl
 ! https://github.com/uBlockOrigin/uAssets/issues/30802
 player.pl##+js(json-prune-xhr-response, movie.advertising, , propsToMatch, /playlist?)
-player.pl##+js(trusted-json-edit-xhr-response, .mandatoryAdvertising=false, /player/configuration)
+player.pl##+js(trusted-json-edit-xhr-response, .mandatoryAdvertising=false, propsToMatch, /player/configuration)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/870
 ! https://www.reddit.com/r/uBlockOrigin/comments/hbxqip/sxyprnnet_video_ads/
@@ -1070,7 +1071,7 @@ hdmp4mania2.com,o2tvseries.com##.gsc-promotion
 colnect.com##+js(set, aaw, {})
 colnect.com##+js(set, aaw.processAdsOnPage, noopFunc)
 colnect.com##+js(set-local-storage-item, adblock_warning_pages_count, $remove$)
-colnect.com##+js(no-fetch-if, adsbygoogle, war:googlesyndication_adsbygoogle.js)
+!colnect.com##+js(no-fetch-if, adsbygoogle, war:googlesyndication_adsbygoogle.js)
 colnect.com##+js(set, CAD.pageblockerWarning, noopFunc)
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/197579
@@ -1619,12 +1620,11 @@ cdn256.xyz###overover
 cdn256.xyz###obrazek
 sportzonline.site###html1
 qatarstreams.me##button[data-openuri*="/4/"]
-||gkstreams2.click/img/ads/
-||gkstreams1.click/img/ads/
+||gkstreams*.click/img/ads/
 gkstreams.*##.ad-banner
 ##button.btn[data-openuri*="/4/"]
 ||kakarotfoot.ru/player/lib.js
-||strmfree.st/analytics.js^
+||strmfree.*/analytics.js^
 ||ucast.pro^
 @@||blockietv.xyz/adbdetect/
 ! general
@@ -1896,6 +1896,7 @@ series9movies.com##a[href*="?key="][target="_blank"]
 ! https://stickers.gg/ - anti-adb
 ||intergient.com^$script,domain=emoji.gg,redirect=noopjs
 emoji.gg,pngs.gg,stickers.gg,soundboards.gg##+js(no-xhr-if, adsbygoogle)
+emoji.gg,pngs.gg,stickers.gg,soundboards.gg##+js(nostif, strongCssBlocked)
 emoji.gg##+js(rmnt, script, self.loadPW)
 ! https://github.com/uBlockOrigin/uAssets/issues/10824
 pfps.gg##+js(set, ga, trueFunc)
@@ -2275,12 +2276,10 @@ cuevana.is##+js(nowoif)
 
 ! https://www.reddit.com/r/uBlockOrigin/comments/1lecyxr/adblock_detected_site_leeapkcom/
 ! https://www.reddit.com/r/uBlockOrigin/comments/1oku4of/leeapkcom/
-leeapk.com##+js(acs, document.querySelectorAll, localStorage)
-leeapk.com##+js(rmnt, script, /adblock|abd/i)
 ! https://github.com/uBlockOrigin/uAssets/issues/32427
-leeapk.com##+js(aeld, click, window.open)
-leeapk.com##+js(aeld, scroll, start)
-leeapk.com##+js(nostif, start)
+leeapk.com##+js(set, __lxCfg.global_links, '')
+leeapk.com##+js(nowoif)
+leeapk.com##+js(acs, EventTarget.prototype.addEventListener, .offsetHeight === 0)
 leeapk.com###ad-link
 ###zdn-adblock-overlay
 
@@ -2422,7 +2421,8 @@ sextb.*>>##+js(nostif, ast)
 sextb.*>>##+js(trusted-set, premium, json:1)
 sextb.*>>##+js(nowoif)
 sextb.*>>##+js(trusted-override-element-method, HTMLAnchorElement.prototype.click, a[href][target="_blank"])
-sextb.net##.right:has(script)
+sextb.cc,sextb.net##.right:has(script)
+arabshentai.com##+js(rmnt, script, wpsp_ad_blocker)
 ||sextb.net/js/brs.js$script
 ||sextb.*/js/popup.js
 /assets/jquery/*.js?type=adult^$script,1p
@@ -2438,6 +2438,17 @@ f4scdn.com##+js(nowoif, _blank)
 ! https://www.reddit.com/r/uBlockOrigin/comments/1ogmw3q/sextbnet_nsfw_forces_you_to_disable_ubo/
 sextb.*#@#.ad-placeholder:not(#detect, #detect_ad_empire, #filter_ads_by_classname, .adsbox)
 sextb.*##+js(trusted-replace-argument, HTMLHtmlElement.prototype.hasAttribute, 0, json:"lang", condition, data-adfree)
+@@||sextb.net^$ghide
+@@||sextb.cc^$ghide
+sextb.cc,sextb.net##+js(no-fetch-if, mode:no-cors)
+sextb.cc,sextb.net##+js(aeld, load, adLoaded)
+sextb.cc,sextb.net##+js(aeld, error, adsbygoogle)
+f4splay.vip,f4jav.xyz##+js(nowoif, _blank)
+roshy.tv##+js(rmnt, script, initPopunder)
+||xyz/api/spots/*$frame,3p,redirect=noop.html,domain=sextb.cc|sextb.net
+||4jis50fg.xyz^$3p,frame,redirect=noop.html
+f4jav.xyz,f4splay.vip##.f4s-pause-ad
+||4jis50fg.xyz^
 ! https://github.com/uBlockOrigin/uAssets/issues/33542
 audinifer.com,vibuxer.com##+js(rmnt, script, window.open)
 audinifer.com,vibuxer.com##body > div[style*="2147483647"]
@@ -2542,7 +2553,7 @@ tarnkappe.info##.card:has(> section > .around-desktop-ad)
 tarnkappe.info##.tarnads_general.desktop-only
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/209519
-rajssoid.online##+js(no-fetch-if, adsbygoogle, war:googlesyndication_adsbygoogle.js)
+!rajssoid.online##+js(no-fetch-if, adsbygoogle, war:googlesyndication_adsbygoogle.js)
 
 ! https://hentaianimezone.com popup
 hentaianimezone.com##+js(acs, onload, puHref)
@@ -2614,7 +2625,7 @@ pendujatt.com.se##+js(rpnt, script, window.dataLayer =, '(()=>{document.querySel
 windowsonarm.org##+js(no-fetch-if, doubleclick)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/29325
-moutogami.com##+js(no-fetch-if, adsbygoogle, war:googlesyndication_adsbygoogle.js)
+!moutogami.com##+js(no-fetch-if, adsbygoogle, war:googlesyndication_adsbygoogle.js)
 
 ! https://www.ditjesendatjes.nl/ - ads
 ditjesendatjes.nl##+js(rpnt, script, ',availableAds:[', ',availableAds:[],noAds:[', sedCount, 1)
@@ -2638,7 +2649,7 @@ sourceb.in##.carbon
 artificialnudes.com,asianal.xyz,asianmassage.xyz,bdsmkingdom.xyz,brunettedeepthroat.com,compilationtube.xyz,coolporno.net,cosplaynsfw.xyz,crazytoys.xyz,deepswapnude.com,fikfak.net,flexxporn.com,handypornos.net,hardcorelesbian.xyz,heimporno.com,instaporno.net,latinabbw.xyz,lesbianvideotube.com,nsfwhowto.xyz,platinporno.com,pornahegao.xyz,pornfeet.xyz,pornobait.com,pornretro.xyz,realbbc.xyz,redheaddeepthroat.com,romanticlesbian.com,sexfilmkiste.com,sexontheboat.xyz,sexroute.net,sommerporno.com,towheaddeepthroat.com,traumporno.com,xxporner.com##+js(set, dclm_ajax_var.disclaimer_redirect_url, '')
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/210206
-india.marathinewz.in##+js(no-fetch-if, adsbygoogle, war:googlesyndication_adsbygoogle.js)
+!india.marathinewz.in##+js(no-fetch-if, adsbygoogle, war:googlesyndication_adsbygoogle.js)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/29370
 freegames.com##+js(nostif, moneyDetect)
@@ -3154,7 +3165,7 @@ manhwaclub.net##.adult-content.censored .main-col .c-page__content:style(opacity
 fc2stream.tv,mycloudz.cc##+js(acs, document.createElement, window.open)
 veronica.uk,mycloudz.cc##div[style^="position:fixed;inset:0;z-index:2147483647;background:black;opacity:"]
 mycloudz.cc##+js(acs, $, window.open)
-mycloudz.cc##+js(nowoif)
+javhd.today,mycloudz.cc##+js(nowoif)
 ||mycloudz.cc/assets/jquery/ev1.js
 
 ! https://www.reddit.com/r/uBlockOrigin/comments/1nxgnqd/adblock_detection_popup_on_wwwthehealthsitecom/
@@ -3261,6 +3272,8 @@ sizecharts.net##+js(rmnt, #text, adinserter)
 @@||imasdk.googleapis.com/js/sdkloader/ima3_dai.js$domain=ted.com
 
 ! https://github.com/uBlockOrigin/uAssets/issues/27915
+talksport.com##+js(set, appState.features.enableAdBlockerDetection, false)
+talksport.com##.customiser-only-ads
 talksport.com##+js(rmnt, script, AD_URL)
 
 ! https://github.com/easylist/easylist/issues/22569
@@ -3507,7 +3520,7 @@ streamed.pk,streamed.st,streami.su##a[href^="https://duel.com/"] img
 streamed.pk,streamed.st,streami.su##a[href^="https://duel.com/"]:has(img) + button.ring-offset-background
 
 ! https://github.com/uBlockOrigin/uAssets/issues/31054
-flacdownloader.com##+js(rmnt, script, AdBlockChecker)
+flacdownloader.com##+js(rmnt, script, .offsetHeight)
 flacdownloader.com##+js(nowoif, _blank)
 flacdownloader.com##.promo-banner
 

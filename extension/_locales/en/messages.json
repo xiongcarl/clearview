@@ -746,6 +746,12 @@
  "popup_total": {
   "message": "All time"
  },
+ "popup_undo_done": {
+  "message": "It is visible again."
+ },
+ "popup_undo_hide": {
+  "message": "Undo last hidden element ($1 here)"
+ },
  "popup_update_done": {
   "message": "Lists updated. Your rules and allowlist are kept."
  },

@@ -38,7 +38,9 @@ try{
  const normal=await page('normal.example.test');
  const visible=(s,selector,shadow=false)=>evaluate(s,`getComputedStyle(${shadow?'window.component':'document'}.querySelector(${JSON.stringify(selector)})).display!=='none'`);
  for(const shadow of [false,true]){
-  for(const selector of ['#prefix-ad','#teaser1','#aafoot'])check(`${shadow?'closed shadow':'document'} recovered ad ${selector}`,await visible(normal.sessionId,selector,shadow),false);
+  // Generic list selectors are for page markup; components get site rules and the built-ins only.
+  for(const selector of ['#prefix-ad','#teaser1','#aafoot'])check(`${shadow?'closed shadow leaves generic match':'document recovered ad'} ${selector}`,await visible(normal.sessionId,selector,shadow),shadow);
+  check(`${shadow?'closed shadow':'document'} built-in ad selector`,await visible(normal.sessionId,'#builtin',shadow),false);
   for(const selector of ['#prefix-safe','#teaser2','#safe-footer'])check(`${shadow?'closed shadow':'document'} normal neighbor ${selector}`,await visible(normal.sessionId,selector,shadow),true);
  }
  for(const host of ['jetzt.de','ondemandkorea.com','player.pl']){
@@ -52,10 +54,12 @@ try{
  await settings({procedural:false});await sleep(1200);
  check('Procedural toggle restores nested advertisement',await visible(nested.sessionId,'#nested-ad'),true);
  await send('Target.closeTarget',{targetId:nested.targetId});
- await settings({whitelist:['normal.example.test']});await sleep(1200);
+ // The browser applies the generic stylesheet at page start: pausing shows after a reload.
+ const reload=async()=>{await send('Page.reload',{},normal.sessionId);await sleep(300);await until(normal.sessionId,"document.readyState==='complete' && !!window.component");await sleep(1200);};
+ await settings({whitelist:['normal.example.test']});await reload();
  check('Pause restores recovered ad',await visible(normal.sessionId,'#prefix-ad'),true);
  check('Pause restores closed shadow ad',await visible(normal.sessionId,'#prefix-ad',true),true);
- await settings({});await sleep(1200);
+ await settings({});await reload();
  check('Resume reapplies recovered ad hiding',await visible(normal.sessionId,'#prefix-ad'),false);
  const url=`http://normal.example.test:${port}/widget/ads.js`;
  const fetchExpression=`fetch(${JSON.stringify(url)}).then(r=>r.text()).catch(()=>'BLOCKED')`;

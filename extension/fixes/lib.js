@@ -2,7 +2,179 @@
 (()=>{
 'use strict';
 const exceptions=[{"include":["uii.io"],"exclude":[],"exception":true,"name":"ubo-noeval","implementation":"noeval","args":[]},{"include":["vr.pornhat.*"],"exclude":[],"exception":true,"name":"ubo-aopr","implementation":"abortOnPropertyRead","args":["document.dispatchEvent"]},{"include":["vidsrc.*"],"exclude":[],"exception":true,"name":"ubo-acs","implementation":"abortCurrentInlineScript","args":["EventTarget.prototype.addEventListener","delete window"]},{"include":["titulky.com"],"exclude":[],"exception":true,"name":"ubo-set-constant","implementation":"setConstant","args":["xmxalr",""]},{"include":["idnes.cz"],"exclude":[],"exception":true,"name":"ubo-acis","implementation":"abortCurrentInlineScript","args":["HTMLIFrameElement.prototype.contentWindow"]},{"include":["money.pl","kobieta.wp.pl","gadzetomania.pl","fotoblogia.pl","komorkomania.pl","wiadomosci.wp.pl","tech.wp.pl","dom.wp.pl","facet.wp.pl","film.wp.pl","finanse.wp.pl","gry.wp.pl","gwiazdy.wp.pl","kobieta.wp.pl","ksiazki.wp.pl","kuchnia.wp.pl","moto.wp.pl","opinie.wp.pl","pogoda.wp.pl","teleshow.wp.pl","turystyka.wp.pl","wideo.wp.pl","wawalove.wp.pl","autokult.pl"],"exclude":[],"exception":true,"name":"ubo-nostif","implementation":"preventSetTimeout","args":["detected","300"]},{"include":["money.pl","kobieta.wp.pl","gadzetomania.pl","fotoblogia.pl","komorkomania.pl","film.wp.pl","gry.wp.pl","horoskop.wp.pl","kobieta.wp.pl","pogoda.wp.pl","tech.wp.pl","tv.wp.pl","twojeip.wp.pl","wiadomosci.wp.pl","wideo.wp.pl","sportowefakty.wp.pl","fitness.wp.pl","wawalove.wp.pl","gwiazdy.wp.pl","teleshow.wp.pl","wp.pl","autokult.pl"],"exclude":[],"exception":true,"name":"ubo-aost","implementation":"abortOnStackTrace","args":["WP.prebid","onLoad"]},{"include":["money.pl"],"exclude":[],"exception":true,"name":"ubo-set","implementation":"setConstant","args":["Object.prototype.rekids","undefined"]},{"include":["money.pl"],"exclude":[],"exception":true,"name":"ubo-set","implementation":"setConstant","args":["Object.prototype.gafSlot","undefined"]},{"include":["money.pl"],"exclude":[],"exception":true,"name":"ubo-set","implementation":"setConstant","args":["Object.prototype.advViewability","undefined"]},{"include":["wp.pl"],"exclude":[],"exception":true,"name":"ubo-aopr","implementation":"abortOnPropertyRead","args":["WP.inline"]},{"include":["wp.pl"],"exclude":[],"exception":true,"name":"ubo-nostif","implementation":"preventSetTimeout","args":["/getComputedStyle[\\s\\S]*?style\\.display=\"none\"[\\s\\S]*?styleBlocked[\\s\\S]*?detected/"]},{"include":["www.wp.pl"],"exclude":[],"exception":true,"name":"ubo-aopr","implementation":"abortOnPropertyRead","args":["__headpayload"]},{"include":["www.wp.pl"],"exclude":[],"exception":true,"name":"ubo-aost","implementation":"abortOnStackTrace","args":["WP","r https"]},{"include":["www.wp.pl"],"exclude":[],"exception":true,"name":"ubo-set","implementation":"setConstant","args":["WP.gaf.loadBunch","noopFunc"]},{"include":["sportowefakty.wp.pl"],"exclude":[],"exception":true,"name":"ubo-set","implementation":"setConstant","args":["Object.prototype.loadBunch","noopFunc"]},{"include":["sportowefakty.wp.pl"],"exclude":[],"exception":true,"name":"ubo-aopr","implementation":"abortOnPropertyRead","args":["Object.prototype.bodyCode"]},{"include":["filmweb.pl"],"exclude":[],"exception":true,"name":"ubo-acs","implementation":"abortCurrentInlineScript","args":["decodeURIComponent","newAdblockBoardDisplayed"]},{"include":["linkneverdie.net"],"exclude":[],"exception":true,"name":"ubo-nostif","implementation":"preventSetTimeout","args":["t"]},{"include":["dziennik.pl"],"exclude":[],"exception":true,"name":"ubo-abort-current-script","implementation":"abortCurrentInlineScript","args":["parseInt","adblock"]},{"include":["gunauc.net"],"exclude":[],"exception":true,"name":"ubo-prevent-fetch","implementation":"preventFetch","args":["pagead2.googlesyndication.com"]},{"include":["daddylive.link"],"exclude":[],"exception":true,"name":"ubo-aopr","implementation":"abortOnPropertyRead","args":["require"]},{"include":["player.pl"],"exclude":[],"exception":true,"name":"ubo-json-prune","implementation":"jsonPrune","args":["movie.advertising.ad_server"]},{"include":["jobzhub.store","fitdynamos.com","labgame.io"],"exclude":[],"exception":true,"name":"trusted-replace-node-text","implementation":"trustedReplaceNodeText","args":["script","/initialTimeSeconds = \\d+/","/initialTimeSeconds = \\d+/","initialTimeSeconds = 7"]},{"include":["jobzhub.store","fitdynamos.com","labgame.io"],"exclude":[],"exception":true,"name":"ubo-nano-sib","implementation":"adjustSetInterval","args":["tid","*","0.02"]},{"include":["sayphotobooth.com"],"exclude":[],"exception":true,"name":"ubo-adjust-setInterval","implementation":"adjustSetInterval","args":["tp-time","*","0.001"]},{"include":["intercelestial.com"],"exclude":[],"exception":true,"name":"ubo-adjust-setTimeout","implementation":"adjustSetTimeout","args":["","*","0.1"]},{"include":["dziennikbaltycki.pl","dzienniklodzki.pl","dziennikpolski24.pl","dziennikzachodni.pl","echodnia.eu","expressbydgoski.pl","expressilustrowany.pl","gazetakrakowska.pl","gazetalubuska.pl","gazetawroclawska.pl","gk24.pl","gloswielkopolski.pl","gol24.pl","gp24.pl","gra.pl","gs24.pl","kurierlubelski.pl","motofakty.pl","naszemiasto.pl","nowiny24.pl","nowosci.com.pl","nto.pl","polskatimes.pl","pomorska.pl","poranny.pl","sportowy24.pl","strefaagro.pl","strefabiznesu.pl","stronakobiet.pl","telemagazyn.pl","to.com.pl","wspolczesna.pl"],"exclude":[],"exception":true,"name":"ubo-set-constant","implementation":"setConstant","args":["pp_adblock_is_off","trueFunc"]},{"include":["abczdrowie.pl"],"exclude":[],"exception":true,"name":"ubo-aost","implementation":"abortOnStackTrace","args":["WP.prebid","onLoad"]},{"include":["job.mt.de","job.nw.de"],"exclude":[],"exception":true,"name":"ubo-nostif","implementation":"preventSetTimeout","args":[".call(null)","10"]},{"include":["uqload.co"],"exclude":[],"exception":true,"name":"ubo-abort-current-script","implementation":"abortCurrentInlineScript","args":["document.createElement","break;case $."]}];
-const implementations={"preventSetTimeout":function preventSetTimeout(source, args) {
+const implementations={"preventConstructor":function preventConstructor(source, args) {
+  var flag = "done";
+  var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
+  if (source.uniqueId) {
+    if (Window.prototype.toString[uniqueIdentifier] === flag) {
+      return;
+    }
+  }
+  function preventConstructor(source, constructorName, argumentsMatch) {
+    if (!constructorName) {
+      return;
+    }
+    var nativeConstructor = window[constructorName];
+    if (typeof nativeConstructor !== "function") {
+      logMessage(source, `"${constructorName}" is not a function`);
+      return;
+    }
+    var parseArgumentsMatchAsArray = function parseArgumentsMatchAsArray(input) {
+      if (!input) {
+        return null;
+      }
+      if (input.trim().startsWith("[") && input.trim().endsWith("]")) {
+        try {
+          var parsed = JSON.parse(input);
+          if (Array.isArray(parsed)) {
+            return parsed.map((function(p) {
+              return String(p);
+            }));
+          }
+          logMessage(source, "Invalid argumentsMatch: not an array");
+          return null;
+        } catch (e) {
+          logMessage(source, `Invalid JSON in argumentsMatch: ${input}`);
+          return null;
+        }
+      }
+      return null;
+    };
+    var arrayArgPatterns = parseArgumentsMatchAsArray(argumentsMatch);
+    var isMatchingSuspended = false;
+    var handlerWrapper = function handlerWrapper(target, args, newTarget) {
+      if (isMatchingSuspended) {
+        return Reflect.construct(target, args, newTarget);
+      }
+      isMatchingSuspended = true;
+      var shouldPrevent = false;
+      if (!argumentsMatch) {
+        shouldPrevent = true;
+      } else if (arrayArgPatterns !== null) {
+        shouldPrevent = true;
+        for (var i = 0; i < arrayArgPatterns.length; i += 1) {
+          var pattern = arrayArgPatterns[i];
+          if (pattern === "*") {
+            continue;
+          }
+          if (i >= args.length) {
+            var msg = `Pattern expects argument at position ${i}, but constructor called with ${args.length} arguments`;
+            logMessage(source, msg);
+            shouldPrevent = false;
+            break;
+          }
+          var arg = args[i];
+          var argStr = void 0;
+          if (typeof arg === "function") {
+            argStr = arg.toString();
+          } else if (typeof arg === "object" && arg !== null) {
+            try {
+              argStr = JSON.stringify(arg);
+            } catch (e) {
+              argStr = String(arg);
+            }
+          } else {
+            argStr = String(arg);
+          }
+          var patternRegexp = toRegExp(pattern);
+          if (!patternRegexp.test(argStr)) {
+            shouldPrevent = false;
+            break;
+          }
+        }
+      } else {
+        var firstArg = args[0];
+        var firstArgStr;
+        if (typeof firstArg === "function") {
+          firstArgStr = firstArg.toString();
+        } else if (typeof firstArg === "object" && firstArg !== null) {
+          try {
+            firstArgStr = JSON.stringify(firstArg);
+          } catch (e) {
+            firstArgStr = String(firstArg);
+          }
+        } else {
+          firstArgStr = String(firstArg);
+        }
+        var argumentsMatchRegexp = toRegExp(argumentsMatch);
+        shouldPrevent = argumentsMatchRegexp.test(firstArgStr);
+      }
+      if (!shouldPrevent) {
+        isMatchingSuspended = false;
+        return Reflect.construct(target, args, newTarget);
+      }
+      hit(source);
+      try {
+        var result = Reflect.construct(target, [ noopFunc ], newTarget);
+        isMatchingSuspended = false;
+        return result;
+      } catch (e) {
+        isMatchingSuspended = false;
+        return Object.create(target.prototype || null);
+      }
+    };
+    var constructorHandler = {
+      construct: handlerWrapper,
+      get(target, prop, receiver) {
+        if (prop === "toString") {
+          return Function.prototype.toString.bind(target);
+        }
+        return Reflect.get(target, prop, receiver);
+      }
+    };
+    window[constructorName] = new Proxy(nativeConstructor, constructorHandler);
+  }
+  function hit(e) {
+    if (e.verbose) {
+      try {
+        var n = console.trace.bind(console), i = "[AdGuard] ";
+        "corelibs" === e.engine ? i += e.ruleText : (e.domainName && (i += `${e.domainName}`), 
+        e.args ? i += `#%#//scriptlet('${e.name}', '${e.args.join("', '")}')` : i += `#%#//scriptlet('${e.name}')`), 
+        n && n(i);
+      } catch (e) {}
+      "function" == typeof window.__debug && window.__debug(e);
+    }
+  }
+  function toRegExp(e) {
+    var r = e || "", t = "/";
+    if ("" === r) return new RegExp(".?");
+    var n, i, s = r.lastIndexOf(t), a = r.substring(s + 1), g = r.substring(0, s + 1), u = (i = a, 
+    (n = g).startsWith(t) && n.endsWith(t) && !n.endsWith("\\/") && function(e) {
+      if (!e) return false;
+      try {
+        return new RegExp("", e), !0;
+      } catch (e) {
+        return false;
+      }
+    }(i) ? i : "");
+    if (r.startsWith(t) && r.endsWith(t) || u) return new RegExp((u ? g : r).slice(1, -1), u);
+    var c = r.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(c);
+  }
+  function logMessage(e, o) {
+    var r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2], a = !(arguments.length > 3 && void 0 !== arguments[3]) || arguments[3], {name: n, verbose: g} = e;
+    if (r || g) {
+      var i = console.log;
+      a ? i(`${n}: ${o}`) : Array.isArray(o) ? i(`${n}:`, ...o) : i(`${n}:`, o);
+    }
+  }
+  function noopFunc() {}
+  var updatedArgs = args ? [].concat(source).concat(args) : [ source ];
+  try {
+    preventConstructor.apply(this, updatedArgs);
+    if (source.uniqueId) {
+      Object.defineProperty(Window.prototype.toString, uniqueIdentifier, {
+        value: flag,
+        enumerable: false,
+        writable: false,
+        configurable: false
+      });
+    }
+  } catch (e) {
+    console.log(e);
+  }
+},
+"preventSetTimeout":function preventSetTimeout(source, args) {
   var flag = "done";
   var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
   if (source.uniqueId) {
@@ -6634,7 +6806,7 @@ const implementations={"preventSetTimeout":function preventSetTimeout(source, ar
     console.log(e);
   }
 },
-"setLocalStorageItem":function setLocalStorageItem(source, args) {
+"m3uPrune":function m3uPrune(source, args) {
   var flag = "done";
   var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
   if (source.uniqueId) {
@@ -6642,25 +6814,319 @@ const implementations={"preventSetTimeout":function preventSetTimeout(source, ar
       return;
     }
   }
-  function setLocalStorageItem(source, key, value) {
-    if (typeof key === "undefined") {
-      logMessage(source, "Item key should be specified.");
+  function m3uPrune(source, propsToRemove) {
+    var urlToMatch = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "";
+    var verbose = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
+    if (typeof Reflect === "undefined" || typeof fetch === "undefined" || typeof Proxy === "undefined" || typeof Response === "undefined") {
       return;
     }
-    var validValue;
-    try {
-      validValue = getLimitedStorageItemValue(value);
-    } catch (_unused) {
-      logMessage(source, `Invalid storage item value: '${value}'`);
-      return;
-    }
-    var {localStorage: localStorage} = window;
-    if (validValue === "$remove$") {
-      removeStorageItem(source, localStorage, key);
-    } else {
-      setStorageItem(source, localStorage, key, validValue);
-    }
-    hit(source);
+    var shouldPruneResponse = false;
+    var shouldLogContent = verbose === "true";
+    var urlMatchRegexp = toRegExp(urlToMatch);
+    var SEGMENT_MARKER = "#";
+    var AD_MARKER = {
+      ASSET: "#EXT-X-ASSET:",
+      CUE: "#EXT-X-CUE:",
+      CUE_IN: "#EXT-X-CUE-IN",
+      DISCONTINUITY: "#EXT-X-DISCONTINUITY",
+      EXTINF: "#EXTINF",
+      EXTM3U: "#EXTM3U",
+      SCTE35: "#EXT-X-SCTE35:"
+    };
+    var COMCAST_AD_MARKER = {
+      AD: "-AD-",
+      VAST: "-VAST-",
+      VMAP_AD: "-VMAP-AD-",
+      VMAP_AD_BREAK: "#EXT-X-VMAP-AD-BREAK:"
+    };
+    var TAGS_ALLOWLIST = [ "#EXT-X-TARGETDURATION", "#EXT-X-MEDIA-SEQUENCE", "#EXT-X-DISCONTINUITY-SEQUENCE", "#EXT-X-ENDLIST", "#EXT-X-PLAYLIST-TYPE", "#EXT-X-I-FRAMES-ONLY", "#EXT-X-MEDIA", "#EXT-X-STREAM-INF", "#EXT-X-I-FRAME-STREAM-INF", "#EXT-X-SESSION-DATA", "#EXT-X-SESSION-KEY", "#EXT-X-INDEPENDENT-SEGMENTS", "#EXT-X-START" ];
+    var isAllowedTag = function isAllowedTag(str) {
+      return TAGS_ALLOWLIST.some((function(el) {
+        return str.startsWith(el);
+      }));
+    };
+    var _pruneExtinfFromVmapBlock = function pruneExtinfFromVmapBlock(lines, i) {
+      var array = lines.slice();
+      var index = i;
+      if (array[index].includes(AD_MARKER.EXTINF)) {
+        array[index] = undefined;
+        index += 1;
+        if (array[index].includes(AD_MARKER.DISCONTINUITY)) {
+          array[index] = undefined;
+          index += 1;
+          var prunedExtinf = _pruneExtinfFromVmapBlock(array, index);
+          array = prunedExtinf.array;
+          index = prunedExtinf.index;
+        }
+      }
+      return {
+        array: array,
+        index: index
+      };
+    };
+    var pruneVmapBlock = function pruneVmapBlock(lines) {
+      var array = lines.slice();
+      for (var i = 0; i < array.length - 1; i += 1) {
+        if (array[i].includes(COMCAST_AD_MARKER.VMAP_AD) || array[i].includes(COMCAST_AD_MARKER.VAST) || array[i].includes(COMCAST_AD_MARKER.AD)) {
+          array[i] = undefined;
+          if (array[i + 1].includes(AD_MARKER.EXTINF)) {
+            i += 1;
+            var prunedExtinf = _pruneExtinfFromVmapBlock(array, i);
+            array = prunedExtinf.array;
+            i = prunedExtinf.index - 1;
+          }
+        }
+      }
+      return array;
+    };
+    var pruneSpliceoutBlock = function pruneSpliceoutBlock(line, index, array) {
+      if (!line.startsWith(AD_MARKER.CUE)) {
+        return line;
+      }
+      line = undefined;
+      index += 1;
+      if (array[index].startsWith(AD_MARKER.ASSET)) {
+        array[index] = undefined;
+        index += 1;
+      }
+      if (array[index].startsWith(AD_MARKER.SCTE35)) {
+        array[index] = undefined;
+        index += 1;
+      }
+      if (array[index].startsWith(AD_MARKER.CUE_IN)) {
+        array[index] = undefined;
+        index += 1;
+      }
+      if (array[index].startsWith(AD_MARKER.SCTE35)) {
+        array[index] = undefined;
+      }
+      return line;
+    };
+    var removeM3ULineRegexp = toRegExp(propsToRemove);
+    var pruneInfBlock = function pruneInfBlock(line, index, array) {
+      if (!line.startsWith(AD_MARKER.EXTINF)) {
+        return line;
+      }
+      if (!removeM3ULineRegexp.test(array[index + 1])) {
+        return line;
+      }
+      if (!isAllowedTag(array[index])) {
+        array[index] = undefined;
+      }
+      index += 1;
+      if (!isAllowedTag(array[index])) {
+        array[index] = undefined;
+      }
+      index += 1;
+      if (array[index].startsWith(AD_MARKER.DISCONTINUITY)) {
+        array[index] = undefined;
+      }
+      return line;
+    };
+    var pruneSegments = function pruneSegments(lines) {
+      for (var i = 0; i < lines.length - 1; i += 1) {
+        var _lines$i;
+        if ((_lines$i = lines[i]) !== null && _lines$i !== void 0 && _lines$i.startsWith(SEGMENT_MARKER) && removeM3ULineRegexp.test(lines[i])) {
+          var segmentName = lines[i].substring(0, lines[i].indexOf(":"));
+          if (!segmentName) {
+            return lines;
+          }
+          lines[i] = undefined;
+          i += 1;
+          for (var j = i; j < lines.length; j += 1) {
+            if (!lines[j].includes(segmentName) && !isAllowedTag(lines[j])) {
+              lines[j] = undefined;
+            } else {
+              i = j - 1;
+              break;
+            }
+          }
+        }
+      }
+      return lines;
+    };
+    var isM3U = function isM3U(text) {
+      if (typeof text === "string") {
+        var trimmedText = text.trim();
+        return trimmedText.startsWith(AD_MARKER.EXTM3U) || trimmedText.startsWith(COMCAST_AD_MARKER.VMAP_AD_BREAK);
+      }
+      return false;
+    };
+    var isPruningNeeded = function isPruningNeeded(text, regexp) {
+      return isM3U(text) && regexp.test(text);
+    };
+    var pruneM3U = function pruneM3U(text) {
+      if (shouldLogContent) {
+        logMessage(source, `Original M3U content:\n${text}`);
+      }
+      var lines = text.split(/\r?\n/);
+      if (text.includes(COMCAST_AD_MARKER.VMAP_AD_BREAK)) {
+        lines = pruneVmapBlock(lines);
+        lines = lines.filter((function(l) {
+          return !!l;
+        })).join("\n");
+        if (shouldLogContent) {
+          logMessage(source, `Modified M3U content:\n${lines}`);
+        }
+        return lines;
+      }
+      lines = pruneSegments(lines);
+      lines = lines.map((function(line, index, array) {
+        if (typeof line === "undefined") {
+          return line;
+        }
+        line = pruneSpliceoutBlock(line, index, array);
+        if (typeof line !== "undefined") {
+          line = pruneInfBlock(line, index, array);
+        }
+        return line;
+      })).filter((function(l) {
+        return !!l;
+      })).join("\n");
+      if (shouldLogContent) {
+        logMessage(source, `Modified M3U content:\n${lines}`);
+      }
+      return lines;
+    };
+    var nativeOpen = window.XMLHttpRequest.prototype.open;
+    var nativeSend = window.XMLHttpRequest.prototype.send;
+    var xhrData;
+    var openWrapper = function openWrapper(target, thisArg, args) {
+      xhrData = getXhrData.apply(null, args);
+      if (matchRequestProps(source, urlToMatch, xhrData)) {
+        thisArg.shouldBePruned = true;
+      }
+      if (thisArg.shouldBePruned) {
+        thisArg.collectedHeaders = [];
+        var setRequestHeaderWrapper = function setRequestHeaderWrapper(target, thisArg, args) {
+          thisArg.collectedHeaders.push(args);
+          return Reflect.apply(target, thisArg, args);
+        };
+        var setRequestHeaderHandler = {
+          apply: setRequestHeaderWrapper
+        };
+        thisArg.setRequestHeader = new Proxy(thisArg.setRequestHeader, setRequestHeaderHandler);
+      }
+      return Reflect.apply(target, thisArg, args);
+    };
+    var sendWrapper = function sendWrapper(target, thisArg, args) {
+      var allowedResponseTypeValues = [ "", "text" ];
+      if (!thisArg.shouldBePruned || !allowedResponseTypeValues.includes(thisArg.responseType)) {
+        return Reflect.apply(target, thisArg, args);
+      }
+      var forgedRequest = new XMLHttpRequest;
+      forgedRequest.addEventListener("readystatechange", (function() {
+        if (forgedRequest.readyState !== 4) {
+          return;
+        }
+        var {readyState: readyState, response: response, responseText: responseText, responseURL: responseURL, responseXML: responseXML, status: status, statusText: statusText} = forgedRequest;
+        var content = responseText || response;
+        if (typeof content !== "string") {
+          return;
+        }
+        if (!propsToRemove) {
+          if (isM3U(response)) {
+            var message = `XMLHttpRequest.open() URL: ${responseURL}\nresponse: ${response}`;
+            logMessage(source, message);
+          }
+        } else {
+          shouldPruneResponse = isPruningNeeded(response, removeM3ULineRegexp);
+        }
+        var responseContent = shouldPruneResponse ? pruneM3U(response) : response;
+        Object.defineProperties(thisArg, {
+          readyState: {
+            value: readyState,
+            writable: false
+          },
+          responseURL: {
+            value: responseURL,
+            writable: false
+          },
+          responseXML: {
+            value: responseXML,
+            writable: false
+          },
+          status: {
+            value: status,
+            writable: false
+          },
+          statusText: {
+            value: statusText,
+            writable: false
+          },
+          response: {
+            value: responseContent,
+            writable: false
+          },
+          responseText: {
+            value: responseContent,
+            writable: false
+          }
+        });
+        setTimeout((function() {
+          var stateEvent = new Event("readystatechange");
+          thisArg.dispatchEvent(stateEvent);
+          var loadEvent = new Event("load");
+          thisArg.dispatchEvent(loadEvent);
+          var loadEndEvent = new Event("loadend");
+          thisArg.dispatchEvent(loadEndEvent);
+        }), 1);
+        hit(source);
+      }));
+      nativeOpen.apply(forgedRequest, [ xhrData.method, xhrData.url ]);
+      thisArg.collectedHeaders.forEach((function(header) {
+        var name = header[0];
+        var value = header[1];
+        forgedRequest.setRequestHeader(name, value);
+      }));
+      thisArg.collectedHeaders = [];
+      try {
+        Reflect.apply(nativeSend, forgedRequest, args);
+      } catch (_unused) {
+        return Reflect.apply(target, thisArg, args);
+      }
+      return undefined;
+    };
+    var openHandler = {
+      apply: openWrapper
+    };
+    var sendHandler = {
+      apply: sendWrapper
+    };
+    XMLHttpRequest.prototype.open = new Proxy(XMLHttpRequest.prototype.open, openHandler);
+    XMLHttpRequest.prototype.send = new Proxy(XMLHttpRequest.prototype.send, sendHandler);
+    var nativeFetch = window.fetch;
+    var fetchWrapper = async function fetchWrapper(target, thisArg, args) {
+      var fetchURL = args[0] instanceof Request ? args[0].url : args[0];
+      if (typeof fetchURL !== "string" || fetchURL.length === 0) {
+        return Reflect.apply(target, thisArg, args);
+      }
+      if (urlMatchRegexp.test(fetchURL)) {
+        var response = await nativeFetch(...args);
+        var clonedResponse = response.clone();
+        var responseText = await response.text();
+        if (!propsToRemove && isM3U(responseText)) {
+          var message = `fetch URL: ${fetchURL}\nresponse text: ${responseText}`;
+          logMessage(source, message);
+          return clonedResponse;
+        }
+        if (isPruningNeeded(responseText, removeM3ULineRegexp)) {
+          var prunedText = pruneM3U(responseText);
+          hit(source);
+          return new Response(prunedText, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: response.headers
+          });
+        }
+        return clonedResponse;
+      }
+      return Reflect.apply(target, thisArg, args);
+    };
+    var fetchHandler = {
+      apply: fetchWrapper
+    };
+    window.fetch = new Proxy(window.fetch, fetchHandler);
   }
   function hit(e) {
     if (e.verbose) {
@@ -6672,59 +7138,6 @@ const implementations={"preventSetTimeout":function preventSetTimeout(source, ar
       } catch (e) {}
       "function" == typeof window.__debug && window.__debug(e);
     }
-  }
-  function logMessage(e, o) {
-    var r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2], a = !(arguments.length > 3 && void 0 !== arguments[3]) || arguments[3], {name: n, verbose: g} = e;
-    if (r || g) {
-      var i = console.log;
-      a ? i(`${n}: ${o}`) : Array.isArray(o) ? i(`${n}:`, ...o) : i(`${n}:`, o);
-    }
-  }
-  function nativeIsNaN(N) {
-    return (Number.isNaN || window.isNaN)(N);
-  }
-  function setStorageItem(e, t, s, a) {
-    try {
-      t.setItem(s, a);
-    } catch (t) {
-      var o = `Unable to set storage item due to: ${t.message}`;
-      logMessage(e, o);
-    }
-  }
-  function removeStorageItem(e, t, o) {
-    try {
-      if (o.startsWith("/") && (o.endsWith("/") || o.endsWith("/i")) && isValidStrPattern(o)) {
-        var r = toRegExp(o);
-        Object.keys(t).forEach((function(e) {
-          r.test(e) && t.removeItem(e);
-        }));
-      } else t.removeItem(o);
-    } catch (t) {
-      var s = `Unable to remove storage item due to: ${t.message}`;
-      logMessage(e, s);
-    }
-  }
-  function getLimitedStorageItemValue(e) {
-    if ("string" != typeof e) throw new Error("Invalid value");
-    var r;
-    if (new Set([ "undefined", "false", "true", "null", "", "yes", "no", "on", "off", "accept", "accepted", "reject", "rejected", "allowed", "denied", "forbidden", "forever" ]).has(e.toLowerCase())) r = e; else if ("emptyArr" === e) r = "[]"; else if ("emptyObj" === e) r = "{}"; else if (/^\d+$/.test(e)) {
-      if (r = parseFloat(e), nativeIsNaN(r)) throw new Error("Invalid value");
-      if (Math.abs(r) > 32767) throw new Error("Invalid value");
-    } else {
-      if ("$remove$" !== e) throw new Error("Invalid value");
-      r = "$remove$";
-    }
-    return r;
-  }
-  function isValidStrPattern(e) {
-    var t, n = escapeRegExp(e);
-    "/" === e[0] && "/" === e[e.length - 1] && (n = e.slice(1, -1));
-    try {
-      t = new RegExp(n), t = !0;
-    } catch (e) {
-      t = false;
-    }
-    return t;
   }
   function toRegExp(e) {
     var r = e || "", t = "/";
@@ -6742,12 +7155,1449 @@ const implementations={"preventSetTimeout":function preventSetTimeout(source, ar
     var c = r.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return new RegExp(c);
   }
+  function logMessage(e, o) {
+    var r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2], a = !(arguments.length > 3 && void 0 !== arguments[3]) || arguments[3], {name: n, verbose: g} = e;
+    if (r || g) {
+      var i = console.log;
+      a ? i(`${n}: ${o}`) : Array.isArray(o) ? i(`${n}:`, ...o) : i(`${n}:`, o);
+    }
+  }
+  function getXhrData(r, t, a, e, n) {
+    return {
+      method: r,
+      url: t,
+      async: a,
+      user: e,
+      password: n
+    };
+  }
+  function matchRequestProps(e, t, r) {
+    if ("" === t || "*" === t) return true;
+    var a, s = parseMatchProps(t);
+    if (isValidParsedData(s)) {
+      var n = getMatchPropsData(s);
+      a = Object.keys(n).every((function(e) {
+        var t = n[e], a = r[e];
+        return Object.prototype.hasOwnProperty.call(r, e) && "string" == typeof a && (null == t ? void 0 : t.test(a));
+      }));
+    } else logMessage(e, `Invalid parameter: ${t}`), a = false;
+    return a;
+  }
+  function getMatchPropsData(t) {
+    var a = {};
+    return Object.keys(t).forEach((function(c) {
+      a[c] = toRegExp(t[c]);
+    })), a;
+  }
+  function getRequestProps() {
+    return [ "url", "method", "headers", "body", "credentials", "cache", "redirect", "referrer", "referrerPolicy", "integrity", "keepalive", "signal", "mode" ];
+  }
+  function isValidParsedData(t) {
+    return Object.values(t).every((function(t) {
+      return isValidStrPattern(t);
+    }));
+  }
+  function parseMatchProps(e) {
+    var r = {};
+    return e.split(" ").forEach((function(e) {
+      var n = e.indexOf(":"), i = e.slice(0, n);
+      if (function(e) {
+        return getRequestProps().includes(e);
+      }(i)) {
+        var s = e.slice(n + 1);
+        r[i] = s;
+      } else r.url = e;
+    })), r;
+  }
+  function isValidStrPattern(e) {
+    var t, n = escapeRegExp(e);
+    "/" === e[0] && "/" === e[e.length - 1] && (n = e.slice(1, -1));
+    try {
+      t = new RegExp(n), t = !0;
+    } catch (e) {
+      t = false;
+    }
+    return t;
+  }
   function escapeRegExp(e) {
     return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
   var updatedArgs = args ? [].concat(source).concat(args) : [ source ];
   try {
-    setLocalStorageItem.apply(this, updatedArgs);
+    m3uPrune.apply(this, updatedArgs);
+    if (source.uniqueId) {
+      Object.defineProperty(Window.prototype.toString, uniqueIdentifier, {
+        value: flag,
+        enumerable: false,
+        writable: false,
+        configurable: false
+      });
+    }
+  } catch (e) {
+    console.log(e);
+  }
+},
+"trustedJsonSet":function trustedJsonSet(source, args) {
+  var flag = "done";
+  var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
+  if (source.uniqueId) {
+    if (Window.prototype.toString[uniqueIdentifier] === flag) {
+      return;
+    }
+  }
+  function trustedJsonSet(source, methodPath, propsPath, argumentValue, requiredInitialProps) {
+    var jsonSource = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : "result";
+    var stack = arguments.length > 6 && arguments[6] !== undefined ? arguments[6] : "";
+    var mode = arguments.length > 7 && arguments[7] !== undefined ? arguments[7] : "";
+    var verbose = arguments.length > 8 && arguments[8] !== undefined ? arguments[8] : "";
+    var isLogOnlyMode = !propsPath;
+    var shouldLogVerboseContent = verbose === "true" && !isLogOnlyMode;
+    var syntaxModeDetails = isLogOnlyMode ? {
+      mode: "legacy"
+    } : resolveJsonSyntaxMode(propsPath, mode);
+    var jsonPathExpression = !isLogOnlyMode && syntaxModeDetails.mode === "jsonpath" ? buildJsonPathExpression(propsPath, argumentValue) : "";
+    if (!methodPath) {
+      return;
+    }
+    if (!isLogOnlyMode && syntaxModeDetails.mode === "legacy" && argumentValue === undefined) {
+      return;
+    }
+    if (!isLogOnlyMode && syntaxModeDetails.mode === "jsonpath" && jsonPathExpression === "") {
+      logMessage(source, "JSONPath mode requires argumentValue unless propsPath already contains an inline mutation");
+      return;
+    }
+    var isStructuredCloneSupported = typeof structuredClone === "function";
+    var nativeObjects = {
+      nativeStringify: window.JSON.stringify,
+      nativeParse: window.JSON.parse
+    };
+    var createClonedObjectLogMessage = function createClonedObjectLogMessage(label, value) {
+      if (isStructuredCloneSupported) {
+        try {
+          return [ label, structuredClone(value) ];
+        } catch (error) {
+          try {
+            return [ label, nativeObjects.nativeParse(nativeObjects.nativeStringify(value)) ];
+          } catch (_unused) {
+            return [ `Could not clone content of ${methodPath} (original and modified objects are the same): ${error.message}\n`, value ];
+          }
+        }
+      }
+      try {
+        return [ label, nativeObjects.nativeParse(nativeObjects.nativeStringify(value)) ];
+      } catch (_unused2) {
+        return [ `Structured cloning is not supported (original and modified objects are the same) for ${label}\n`, value ];
+      }
+    };
+    var logClonedObject = function logClonedObject(label, value) {
+      var message = createClonedObjectLogMessage(label, value);
+      logMessage(source, message, true, false);
+    };
+    var createContentLabel = function createContentLabel(kind) {
+      var isModified = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+      var prefix = isModified ? "Modified" : "Original";
+      var details = "";
+      if (propsPath) {
+        details = ` (propsPath: ${propsPath}, argumentValue: ${argumentValue})`;
+      } else if (isLogOnlyMode && requiredInitialProps) {
+        details = ` (requiredInitialProps: ${requiredInitialProps})`;
+      }
+      return `${prefix} content ${kind} of ${methodPath}${details}:\n`;
+    };
+    var logStringContent = function logStringContent(content, stackTrace) {
+      var isModified = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+      var logEntry = [ createContentLabel("string", isModified), window.location.hostname, content, "Stack trace:", stackTrace ].join("\n");
+      logMessage(source, logEntry, true);
+    };
+    var logOriginalStructuredContent = function logOriginalStructuredContent(value, stackTrace) {
+      logStringContent(nativeObjects.nativeStringify(value, null, 2), stackTrace);
+      logClonedObject(createContentLabel("object"), value);
+    };
+    var logModifiedStructuredContent = function logModifiedStructuredContent(value, stackTrace) {
+      logStringContent(nativeObjects.nativeStringify(value, null, 2), stackTrace, true);
+      var message = [ createContentLabel("object", true), value ];
+      logMessage(source, message, true, false);
+    };
+    var captureOriginalStructuredContent = function captureOriginalStructuredContent(value) {
+      return {
+        objectLogMessage: createClonedObjectLogMessage(createContentLabel("object"), value),
+        stringContent: nativeObjects.nativeStringify(value, null, 2)
+      };
+    };
+    var logCapturedOriginalStructuredContent = function logCapturedOriginalStructuredContent(snapshot, stackTrace) {
+      logStringContent(snapshot.stringContent, stackTrace);
+      logMessage(source, snapshot.objectLogMessage, true, false);
+    };
+    var JSON_SOURCES = {
+      ARG: "arg",
+      ARGS: "args",
+      THIS: "this",
+      RESULT: "result",
+      ALL: "all"
+    };
+    var parsedArgumentValue;
+    if (!isLogOnlyMode && syntaxModeDetails.mode === "legacy") {
+      var parsedLegacyArgumentValue = parseJsonSetArgumentValue(source, argumentValue, nativeObjects.nativeParse);
+      if (!parsedLegacyArgumentValue) {
+        return;
+      }
+      parsedArgumentValue = parsedLegacyArgumentValue;
+    }
+    var resolvedArgumentValue = parsedArgumentValue;
+    var getPathParts = getPropertyInChain;
+    var {base: base, chain: chain, prop: prop} = getPathParts(window, methodPath);
+    if (typeof chain !== "undefined") {
+      logMessage(source, `Could not reach the end of the prop chain: ${methodPath}`);
+      return;
+    }
+    var nativeMethod = base[prop];
+    if (!nativeMethod || typeof nativeMethod !== "function") {
+      logMessage(source, `Could not retrieve the method: ${methodPath}`);
+      return;
+    }
+    var normalizeJsonSource = function normalizeJsonSource() {
+      if (jsonSource === "argument") {
+        return JSON_SOURCES.ARG;
+      }
+      if (jsonSource === "arguments") {
+        return JSON_SOURCES.ARGS;
+      }
+      if (jsonSource === "thisArg") {
+        return JSON_SOURCES.THIS;
+      }
+      if (/^arg:(\d+\|)*\d+$/.test(jsonSource.trim())) {
+        return jsonSource.trim();
+      }
+      if (jsonSource !== JSON_SOURCES.ARG && jsonSource !== JSON_SOURCES.ARGS && jsonSource !== JSON_SOURCES.THIS && jsonSource !== JSON_SOURCES.RESULT && jsonSource !== JSON_SOURCES.ALL) {
+        return JSON_SOURCES.RESULT;
+      }
+      return jsonSource;
+    };
+    var parsedSetPaths = syntaxModeDetails.mode === "legacy" ? getPrunePath(propsPath) : [];
+    var setPathObj = parsedSetPaths[0];
+    var requiredPaths = !isLogOnlyMode && syntaxModeDetails.mode === "legacy" ? getPrunePath(requiredInitialProps) : [];
+    var logOnlyRequiredInitialPropsSyntax = isLogOnlyMode ? resolveJsonSyntaxMode(requiredInitialProps, undefined) : {
+      mode: "legacy"
+    };
+    var logOnlyRequiredPaths = isLogOnlyMode && logOnlyRequiredInitialPropsSyntax.mode === "legacy" ? getPrunePath(requiredInitialProps) : [];
+    var normalizedJsonSource = normalizeJsonSource();
+    var logOnlyJsonPathFilter = isLogOnlyMode && logOnlyRequiredInitialPropsSyntax.mode === "jsonpath" ? requiredInitialProps : "";
+    var logOnlyMatchPattern = isLogOnlyMode ? logOnlyRequiredPaths.map((function(obj) {
+      return obj.path;
+    })).join("") : "";
+    var getSelectedArgumentIndexes = function getSelectedArgumentIndexes(argsLength) {
+      if (normalizedJsonSource === JSON_SOURCES.ARG) {
+        return argsLength > 0 ? [ 0 ] : [];
+      }
+      if (normalizedJsonSource.startsWith("arg:")) {
+        var rawIndexes = normalizedJsonSource.slice(4).split("|");
+        var indexes = [];
+        for (var i = 0; i < rawIndexes.length; i += 1) {
+          var parsedIndex = parseFloat(rawIndexes[i]);
+          if (nativeIsNaN(parsedIndex)) {
+            continue;
+          }
+          var index = parsedIndex;
+          if (index < 0 || index >= argsLength || indexes.includes(index)) {
+            continue;
+          }
+          indexes.push(index);
+        }
+        return indexes;
+      }
+      return [];
+    };
+    var getValueToSet = function getValueToSet(currentValue) {
+      if (resolvedArgumentValue === undefined) {
+        return currentValue;
+      }
+      return getJsonSetValue(currentValue, resolvedArgumentValue);
+    };
+    var applyJsonMutation = function applyJsonMutation(jsonValue) {
+      var changed = false;
+      if (syntaxModeDetails.mode === "jsonpath") {
+        var _value = jsonPath(source, jsonValue, jsonPathExpression, nativeObjects, (function() {
+          changed = true;
+          hit(source);
+        }), stack);
+        return {
+          changed: changed,
+          value: _value
+        };
+      }
+      resolvedArgumentValue = resolveJsonSetTimeKeywords(source, argumentValue, nativeObjects.nativeParse, parsedArgumentValue);
+      var value = jsonSetter(source, jsonValue, (setPathObj === null || setPathObj === void 0 ? void 0 : setPathObj.path) || "", setPathObj === null || setPathObj === void 0 ? void 0 : setPathObj.value, getValueToSet, requiredPaths, stack, nativeObjects, (function() {
+        changed = true;
+      }));
+      return {
+        changed: changed,
+        value: value
+      };
+    };
+    var shouldLogOriginalContent = function shouldLogOriginalContent(content, jsonValue) {
+      if (logOnlyJsonPathFilter) {
+        if (jsonValue == null || typeof jsonValue !== "object") {
+          return false;
+        }
+        return matchesJsonPath(source, jsonValue, logOnlyJsonPathFilter, nativeObjects);
+      }
+      if (!logOnlyMatchPattern) {
+        return true;
+      }
+      return toRegExp(logOnlyMatchPattern).test(content);
+    };
+    var logOriginalOnlyContent = function logOriginalOnlyContent(jsonValue, stackTrace) {
+      if (jsonValue !== null && typeof jsonValue === "object") {
+        var serializedContent = nativeObjects.nativeStringify(jsonValue);
+        if (!shouldLogOriginalContent(serializedContent, jsonValue)) {
+          return;
+        }
+        logOriginalStructuredContent(jsonValue, stackTrace);
+        return;
+      }
+      if (typeof jsonValue === "string") {
+        try {
+          var parsedValue = nativeObjects.nativeParse(jsonValue);
+          if (parsedValue !== null && typeof parsedValue === "object") {
+            var _serializedContent = nativeObjects.nativeStringify(parsedValue);
+            if (!shouldLogOriginalContent(_serializedContent, parsedValue)) {
+              return;
+            }
+            logOriginalStructuredContent(parsedValue, stackTrace);
+            return;
+          }
+        } catch (_unused3) {}
+        if (!shouldLogOriginalContent(jsonValue)) {
+          return;
+        }
+        logStringContent(jsonValue, stackTrace);
+      }
+    };
+    var modifyJsonValue = function modifyJsonValue(jsonValue, errorMessage) {
+      var currentStackTrace = (new Error).stack || "";
+      if (isLogOnlyMode) {
+        if (!stack || matchStackTrace(stack, currentStackTrace)) {
+          try {
+            logOriginalOnlyContent(jsonValue, currentStackTrace);
+          } catch (error) {
+            logMessage(source, `${errorMessage}: ${error.message}`);
+          }
+        }
+        return jsonValue;
+      }
+      if (jsonValue !== null && typeof jsonValue === "object") {
+        try {
+          var originalSnapshot = shouldLogVerboseContent ? captureOriginalStructuredContent(jsonValue) : null;
+          var mutationResult = applyJsonMutation(jsonValue);
+          if (shouldLogVerboseContent) {
+            if (mutationResult.changed && originalSnapshot) {
+              logCapturedOriginalStructuredContent(originalSnapshot, currentStackTrace);
+              logModifiedStructuredContent(mutationResult.value, currentStackTrace);
+            }
+          }
+          return mutationResult.value;
+        } catch (error) {
+          logMessage(source, `${errorMessage}: ${error.message}`);
+          return jsonValue;
+        }
+      }
+      if (typeof jsonValue === "string") {
+        var messageError = "";
+        try {
+          var parsedValue = nativeObjects.nativeParse(jsonValue);
+          if (parsedValue !== null && typeof parsedValue === "object") {
+            var _originalSnapshot = shouldLogVerboseContent ? captureOriginalStructuredContent(parsedValue) : null;
+            var _mutationResult = applyJsonMutation(parsedValue);
+            if (shouldLogVerboseContent) {
+              if (_mutationResult.changed && _originalSnapshot) {
+                logCapturedOriginalStructuredContent(_originalSnapshot, currentStackTrace);
+                logModifiedStructuredContent(_mutationResult.value, currentStackTrace);
+              }
+            }
+            return nativeObjects.nativeStringify(_mutationResult.value);
+          }
+        } catch (error) {
+          messageError = error instanceof Error ? error.message : String(error);
+        }
+        try {
+          var changed = false;
+          var lineEditResult = jsonLineEdit((function(parsedLine) {
+            var mutationResult = applyJsonMutation(parsedLine);
+            if (mutationResult.changed) {
+              changed = true;
+            }
+            return mutationResult.value;
+          }), nativeObjects, jsonValue);
+          if (lineEditResult.hasJsonLines) {
+            if (shouldLogVerboseContent && changed) {
+              logStringContent(jsonValue, currentStackTrace);
+              logStringContent(lineEditResult.text, currentStackTrace, true);
+            }
+            return lineEditResult.text;
+          }
+          if (!lineEditResult.hasJsonLines) {
+            logMessage(source, `Error parsing JSON string: ${messageError}`);
+          }
+          return jsonValue;
+        } catch (error) {
+          logMessage(source, `${errorMessage}: ${error.message}`);
+          return jsonValue;
+        }
+      }
+      return jsonValue;
+    };
+    var isMatchingSuspended = false;
+    var objectWrapper = function objectWrapper(target, thisArg, args) {
+      try {
+        if (isMatchingSuspended) {
+          return Reflect.apply(target, thisArg, args);
+        }
+        isMatchingSuspended = true;
+        var selectedArgumentIndexes = getSelectedArgumentIndexes(args.length);
+        for (var i = 0; i < selectedArgumentIndexes.length; i += 1) {
+          var index = selectedArgumentIndexes[i];
+          args[index] = modifyJsonValue(args[index], `Error during setting the argument at index ${index}`);
+        }
+        if (normalizedJsonSource === JSON_SOURCES.ARGS || normalizedJsonSource === JSON_SOURCES.ALL) {
+          for (var _i = 0; _i < args.length; _i += 1) {
+            args[_i] = modifyJsonValue(args[_i], `Error during setting the argument at index ${_i}`);
+          }
+        }
+        var modifiedThisArg = thisArg;
+        if (normalizedJsonSource === JSON_SOURCES.THIS || normalizedJsonSource === JSON_SOURCES.ALL) {
+          modifiedThisArg = modifyJsonValue(thisArg, "Error during setting the thisArg value");
+        }
+        var result = Reflect.apply(target, modifiedThisArg, args);
+        if (normalizedJsonSource === JSON_SOURCES.RESULT || normalizedJsonSource === JSON_SOURCES.ALL) {
+          result = modifyJsonValue(result, "Error during setting the result value");
+        }
+        isMatchingSuspended = false;
+        return result;
+      } catch (error) {
+        isMatchingSuspended = false;
+        logMessage(source, `Unexpected error during JSON modification: ${error.message}`);
+        return Reflect.apply(target, thisArg, args);
+      }
+    };
+    var getWrapper = function getWrapper(target, propName, receiver) {
+      if (propName === "toString") {
+        return target.toString.bind(target);
+      }
+      return Reflect.get(target, propName, receiver);
+    };
+    var objectHandler = {
+      apply: objectWrapper,
+      get: getWrapper
+    };
+    base[prop] = new Proxy(nativeMethod, objectHandler);
+  }
+  function hit(e) {
+    if (e.verbose) {
+      try {
+        var n = console.trace.bind(console), i = "[AdGuard] ";
+        "corelibs" === e.engine ? i += e.ruleText : (e.domainName && (i += `${e.domainName}`), 
+        e.args ? i += `#%#//scriptlet('${e.name}', '${e.args.join("', '")}')` : i += `#%#//scriptlet('${e.name}')`), 
+        n && n(i);
+      } catch (e) {}
+      "function" == typeof window.__debug && window.__debug(e);
+    }
+  }
+  function noopArray() {
+    return [];
+  }
+  function noopObject() {
+    return {};
+  }
+  function noopCallbackFunc() {
+    return noopFunc;
+  }
+  function noopFunc() {}
+  function trueFunc() {
+    return true;
+  }
+  function falseFunc() {
+    return false;
+  }
+  function throwFunc() {
+    throw new Error;
+  }
+  function noopPromiseReject() {
+    return Promise.reject();
+  }
+  function noopPromiseResolve() {
+    var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "{}", t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "", s = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "basic";
+    if ("undefined" != typeof Response) {
+      var n = new Response(e, {
+        headers: {
+          "Content-Length": `${e.length}`
+        },
+        status: 200,
+        statusText: "OK"
+      });
+      return "opaque" === s ? Object.defineProperties(n, {
+        body: {
+          value: null
+        },
+        status: {
+          value: 0
+        },
+        ok: {
+          value: false
+        },
+        statusText: {
+          value: ""
+        },
+        url: {
+          value: ""
+        },
+        type: {
+          value: s
+        }
+      }) : Object.defineProperties(n, {
+        url: {
+          value: t
+        },
+        type: {
+          value: s
+        }
+      }), Promise.resolve(n);
+    }
+  }
+  function nativeIsNaN(N) {
+    return (Number.isNaN || window.isNaN)(N);
+  }
+  function matchStackTrace(e, t) {
+    if (!e || "" === e) return true;
+    var r = backupRegExpValues();
+    if (shouldAbortInlineOrInjectedScript(e, t)) return r.length && r[0] !== RegExp.$1 && restoreRegExpValues(r), 
+    true;
+    var n = toRegExp(e), a = t.split("\n").slice(2).map((function(e) {
+      return e.trim();
+    })).join("\n");
+    return r.length && r[0] !== RegExp.$1 && restoreRegExpValues(r), getNativeRegexpTest().call(n, a);
+  }
+  function getPropertyInChain(e, r) {
+    var n = r.indexOf(".");
+    if (-1 === n) return {
+      base: e,
+      prop: r
+    };
+    var i = r.slice(0, n);
+    if (null === e) return {
+      base: e,
+      prop: i,
+      chain: r
+    };
+    var t = e[i];
+    return r = r.slice(n + 1), (e instanceof Object || "object" == typeof e) && isEmptyObject(e) || null === t ? {
+      base: e,
+      prop: i,
+      chain: r
+    } : void 0 !== t ? getPropertyInChain(t, r) : (Object.defineProperty(e, i, {
+      configurable: true
+    }), {
+      base: e,
+      prop: i,
+      chain: r
+    });
+  }
+  function getWildcardPropertyInChain(r, e) {
+    var a = arguments.length > 2 && void 0 !== arguments[2] && arguments[2], i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : [], t = arguments.length > 4 ? arguments[4] : void 0, o = e.indexOf(".");
+    if (-1 === o) {
+      if ("*" === e || "[]" === e) {
+        for (var n in r) if (Object.prototype.hasOwnProperty.call(r, n)) if (void 0 !== t) {
+          var s = r[n];
+          "string" == typeof s && t instanceof RegExp ? t.test(s) && i.push({
+            base: r,
+            prop: n
+          }) : s === t && i.push({
+            base: r,
+            prop: n
+          });
+        } else i.push({
+          base: r,
+          prop: n
+        });
+      } else if (void 0 !== t) {
+        var p = r[e];
+        "string" == typeof p && t instanceof RegExp ? t.test(p) && i.push({
+          base: r,
+          prop: e
+        }) : r[e] === t && i.push({
+          base: r,
+          prop: e
+        });
+      } else i.push({
+        base: r,
+        prop: e
+      });
+      return i;
+    }
+    var c = e.slice(0, o);
+    if ("[]" === c && Array.isArray(r) || "*" === c && r instanceof Object || "[-]" === c && Array.isArray(r) || "{-}" === c && r instanceof Object) {
+      var f = e.slice(o + 1), y = Object.keys(r);
+      if ("{-}" === c || "[-]" === c) {
+        var h = Array.isArray(r) ? "array" : "object";
+        return ("{-}" !== c || "object" !== h) && ("[-]" !== c || "array" !== h) || y.forEach((function(e) {
+          var a = r[e];
+          isKeyInObject(a, f, t) && i.push({
+            base: r,
+            prop: e
+          });
+        })), i;
+      }
+      y.forEach((function(e) {
+        getWildcardPropertyInChain(r[e], f, a, i, t);
+      }));
+    }
+    Array.isArray(r) && r.forEach((function(r) {
+      void 0 !== r && getWildcardPropertyInChain(r, e, a, i, t);
+    }));
+    var d = r[c];
+    return e = e.slice(o + 1), void 0 !== d && getWildcardPropertyInChain(d, e, a, i, t), 
+    i;
+  }
+  function logMessage(e, o) {
+    var r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2], a = !(arguments.length > 3 && void 0 !== arguments[3]) || arguments[3], {name: n, verbose: g} = e;
+    if (r || g) {
+      var i = console.log;
+      a ? i(`${n}: ${o}`) : Array.isArray(o) ? i(`${n}:`, ...o) : i(`${n}:`, o);
+    }
+  }
+  function isPruningNeeded(n, t, r, e, a, i) {
+    if (!t) return false;
+    var o, {nativeStringify: u} = i, c = r.map((function(n) {
+      return n.path;
+    })), f = e.map((function(n) {
+      return n.path;
+    }));
+    if (0 === c.length && f.length > 0) {
+      var g = u(t);
+      if (toRegExp(f.join("")).test(g)) return logMessage(n, `${window.location.hostname}\n${u(t, null, 2)}\nStack trace:\n${(new Error).stack}`, true), 
+      t && "object" == typeof t && logMessage(n, t, true, false), o = false;
+    }
+    if (a && !matchStackTrace(a, (new Error).stack || "")) return o = false;
+    for (var s, l = [ ".*.", "*.", ".*", ".[].", "[].", ".[]" ], _loop = function _loop() {
+      var n = f[p], r = n.split(".").pop(), e = l.some((function(t) {
+        return n.includes(t);
+      })), a = getWildcardPropertyInChain(t, n, e);
+      if (!a.length) return {
+        v: o = false
+      };
+      o = !e;
+      for (var i = 0; i < a.length; i += 1) {
+        var u = "string" == typeof r && void 0 !== a[i].base[r];
+        o = e ? u || o : u && o;
+      }
+    }, p = 0; p < f.length; p += 1) if (s = _loop()) return s.v;
+    return o;
+  }
+  function jsonSetter(e, n, t, r, o, a, i, s, l) {
+    var {nativeStringify: c} = s, notifyMutation = function notifyMutation() {
+      hit(e), l && l();
+    };
+    if (!t) return logMessage(e, `${window.location.hostname}\n${c(n, null, 2)}\nStack trace:\n${(new Error).stack}`, true), 
+    n && "object" == typeof n && logMessage(e, n, true, false), n;
+    try {
+      if (!1 === isPruningNeeded(e, n, [ {
+        path: t
+      } ], a, i, s)) return n;
+      var g = [ ".*.", "*.", ".*", ".[].", "[].", ".[]" ].some((function(e) {
+        return t.includes(e);
+      })), f = getWildcardPropertyInChain(n, t, g, [], r);
+      if (f.length > 0) for (var u = 0; u < f.length; u += 1) {
+        var v = f[u];
+        v && v.base && (v.base[v.prop] = o(v.base[v.prop]), notifyMutation());
+      } else if (!g && void 0 === r) {
+        for (var h = t.split("."), p = n, d = 0; d < h.length - 1; d += 1) {
+          var b = h[d];
+          void 0 !== p[b] && null !== p[b] && "object" == typeof p[b] || (p[b] = {}), p = p[b];
+        }
+        var y = h[h.length - 1];
+        p[y] = o(p[y]), notifyMutation();
+      }
+    } catch (n) {
+      logMessage(e, n);
+    }
+    return n;
+  }
+  function getPrunePath(t) {
+    var r = ".[=].";
+    if ("string" == typeof t && void 0 !== t && "" !== t) {
+      var e = function(t) {
+        for (var e = [], n = "", i = 0, a = false, s = false; i < t.length; ) {
+          var u = t[i];
+          if (a) n += u, "\\" === u ? s = !s : ("/" !== u || s || (a = false), s = false), 
+          i += 1; else {
+            if (" " === u || "\n" === u || "\t" === u || "\r" === u || "\f" === u || "\v" === u) {
+              for (;i < t.length && /\s/.test(t[i]); ) i += 1;
+              "" !== n && (e.push(n), n = "");
+              continue;
+            }
+            if (t.startsWith(r, i)) {
+              if (n += r, "/" === t[i += 5]) {
+                a = true, s = false, n += "/", i += 1;
+                continue;
+              }
+              continue;
+            }
+            n += u, i += 1;
+          }
+        }
+        return "" !== n && e.push(n), e;
+      }(t);
+      return e.map((function(t) {
+        var e = t.split(r), n = e[0], i = e[1];
+        return void 0 !== i ? ("true" === i ? i = true : "false" === i ? i = false : i.startsWith("/") ? i = toRegExp(i) : "string" == typeof i && /^\d+$/.test(i) && (i = parseFloat(i)), 
+        {
+          path: n,
+          value: i
+        }) : {
+          path: n
+        };
+      }));
+    }
+    return [];
+  }
+  function toRegExp(e) {
+    var r = e || "", t = "/";
+    if ("" === r) return new RegExp(".?");
+    var n, i, s = r.lastIndexOf(t), a = r.substring(s + 1), g = r.substring(0, s + 1), u = (i = a, 
+    (n = g).startsWith(t) && n.endsWith(t) && !n.endsWith("\\/") && function(e) {
+      if (!e) return false;
+      try {
+        return new RegExp("", e), !0;
+      } catch (e) {
+        return false;
+      }
+    }(i) ? i : "");
+    if (r.startsWith(t) && r.endsWith(t) || u) return new RegExp((u ? g : r).slice(1, -1), u);
+    var c = r.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(c);
+  }
+  function getNativeRegexpTest() {
+    var t = Object.getOwnPropertyDescriptor(RegExp.prototype, "test"), e = null == t ? void 0 : t.value;
+    if (t && "function" == typeof t.value) return e;
+    throw new Error("RegExp.prototype.test is not a function");
+  }
+  function shouldAbortInlineOrInjectedScript(t, i) {
+    var r = "inlineScript", n = "injectedScript", isInlineScript = function isInlineScript(t) {
+      return t.includes(r);
+    }, isInjectedScript = function isInjectedScript(t) {
+      return t.includes(n);
+    };
+    if (!isInlineScript(t) && !isInjectedScript(t)) return false;
+    var e = window.location.href, s = e.indexOf("#");
+    -1 !== s && (e = e.slice(0, s));
+    var c = i.split("\n").slice(2).map((function(t) {
+      return t.trim();
+    })).map((function(t) {
+      var i, s = /(.*?@)?(\S+)(:\d+)(:\d+)\)?$/.exec(t);
+      if (s) {
+        var c, l, a = s[2], u = s[3], o = s[4];
+        if (null !== (c = a) && void 0 !== c && c.startsWith("(") && (a = a.slice(1)), null !== (l = a) && void 0 !== l && l.startsWith("<anonymous>")) {
+          var d;
+          a = n;
+          var f = void 0 !== s[1] ? s[1].slice(0, -1) : t.slice(0, s.index).trim();
+          null !== (d = f) && void 0 !== d && d.startsWith("at") && (f = f.slice(2).trim()), 
+          i = `${f} ${a}${u}${o}`.trim();
+        } else i = a === e ? `${r}${u}${o}`.trim() : `${a}${u}${o}`.trim();
+      } else i = t;
+      return i;
+    }));
+    if (c) for (var l = 0; l < c.length; l += 1) {
+      if (isInlineScript(t) && c[l].startsWith(r) && c[l].match(toRegExp(t))) return true;
+      if (isInjectedScript(t) && c[l].startsWith(n) && c[l].match(toRegExp(t))) return true;
+    }
+    return false;
+  }
+  function isEmptyObject(t) {
+    return 0 === Object.keys(t).length && !t.prototype;
+  }
+  function backupRegExpValues() {
+    try {
+      for (var r = [], e = 1; e < 10; e += 1) {
+        var a = `$${e}`;
+        if (!RegExp[a]) break;
+        r.push(RegExp[a]);
+      }
+      return r;
+    } catch (r) {
+      return [];
+    }
+  }
+  function restoreRegExpValues(e) {
+    if (e.length) try {
+      var r = "";
+      r = 1 === e.length ? `(${e[0]})` : e.reduce((function(e, r, t) {
+        return 1 === t ? `(${e}),(${r})` : `${e},(${r})`;
+      }));
+      var t = new RegExp(r);
+      e.toString().replace(t, "");
+    } catch (e) {
+      var n = `Failed to restore RegExp values: ${e}`;
+      console.log(n);
+    }
+  }
+  function isKeyInObject(t, r, e) {
+    var n = r.split("."), _check6 = function _check(t, r) {
+      if (null == t) return false;
+      if (0 === r.length) return void 0 === e || ("string" == typeof t && e instanceof RegExp ? e.test(t) : t === e);
+      var n = r[0], i = r.slice(1);
+      if ("*" === n || "[]" === n) {
+        if (Array.isArray(t)) return t.some((function(t) {
+          return _check6(t, i);
+        }));
+        if ("object" == typeof t && null !== t) return Object.keys(t).some((function(r) {
+          return _check6(t[r], i);
+        }));
+      }
+      return !!Object.prototype.hasOwnProperty.call(t, n) && _check6(t[n], i);
+    };
+    return _check6(t, n);
+  }
+  function extractRegexAndReplacement(e) {
+    if (e) {
+      var r = e.slice(8), t = "";
+      if (r.endsWith("/g") && (r = r.slice(0, -1), t = "g"), r.startsWith("/") && r.endsWith("/")) {
+        for (var i = r.slice(1, -1), a = -1, c = 0; c < i.length; c += 1) if ("/" === i[c]) {
+          for (var f = false, n = c - 1; n >= 0 && "\\" === i[n]; ) f = !f, n -= 1;
+          if (!f) {
+            a = c;
+            break;
+          }
+        }
+        if (-1 !== a) {
+          var s = `/${i.slice(0, a)}/${t}`, l = i.slice(a + 1);
+          if (s && "//" !== s) {
+            var g;
+            try {
+              g = toRegExp(s);
+            } catch (e) {
+              return;
+            }
+            if (g) return {
+              regexPart: g,
+              replacementPart: l
+            };
+          }
+        }
+      }
+    }
+  }
+  function getJsonSetValue(e, t) {
+    return t.shouldReplaceArgument ? "string" == typeof e ? e.replace(t.replaceRegexValue, t.constantValue) : e : t.shouldMergeJsonValue && null !== e && "object" == typeof e && !Array.isArray(e) && null !== t.constantValue && "object" == typeof t.constantValue && !Array.isArray(t.constantValue) ? Object.assign({}, e, t.constantValue) : t.constantValue;
+  }
+  function parseJsonSetArgumentValue(e, l, a) {
+    var r, n = "json:", s = "replace:", o = "", t = false, u = false, i = false;
+    if (l.startsWith(s)) {
+      var c = extractRegexAndReplacement(l);
+      if (!c) return logMessage(e, `Invalid argument value format: ${l}`), null;
+      o = c.regexPart, i = (r = parseKeywordValue(c.replacementPart)) !== c.replacementPart, 
+      t = true;
+    } else if (l.startsWith(n)) try {
+      var f = l.slice(n.length), p = parseKeywordValue(f);
+      i = p !== f, r = a(p), u = !0;
+    } catch (a) {
+      return logMessage(e, `Invalid JSON argument value: ${l}`), null;
+    } else {
+      var m = noopArray(), d = noopObject(), g = parseKeywordValue(l);
+      if (i = g !== l, "undefined" === g) r = void 0; else if ("false" === g) r = false; else if ("true" === g) r = true; else if ("null" === g) r = null; else if ("NaN" === g) r = NaN; else if ("emptyArr" === g || "[]" === g) r = m; else if ("emptyObj" === g || "{}" === g) r = d; else if ("noopFunc" === g) r = noopFunc; else if ("noopCallbackFunc" === g) r = noopCallbackFunc; else if ("trueFunc" === g) r = trueFunc; else if ("falseFunc" === g) r = falseFunc; else if ("throwFunc" === g) r = throwFunc; else if ("noopPromiseResolve" === g) r = noopPromiseResolve; else if ("noopPromiseReject" === g) r = noopPromiseReject; else if (/^-?\d+$/.test(g)) {
+        if (r = parseFloat(g), nativeIsNaN(r)) return null;
+      } else r = g;
+    }
+    return {
+      constantValue: r,
+      replaceRegexValue: o,
+      shouldReplaceArgument: t,
+      shouldMergeJsonValue: u,
+      hasTimeKeywords: i
+    };
+  }
+  function parseKeywordValue(r) {
+    var e = /\$(?:currentISODate|currentDate|now)\$/g;
+    if ("string" != typeof r) return r;
+    if (-1 === r.search(e)) return r;
+    var t = new Date;
+    return r.replace(e, (function(r) {
+      switch (r) {
+       case "$now$":
+        return t.getTime().toString();
+
+       case "$currentDate$":
+        return t.toString();
+
+       case "$currentISODate$":
+        return t.toISOString();
+
+       default:
+        return r;
+      }
+    }));
+  }
+  function resolveJsonSetTimeKeywords(e, r, s, n) {
+    return n && n.hasTimeKeywords && parseJsonSetArgumentValue(e, r, s) || n;
+  }
+  function jsonLineEdit(n, i) {
+    for (var e = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "", t = e.includes("\r\n") ? "\r\n" : "\n", r = e.split(/\r?\n/), s = [], a = i.nativeParse || JSON.parse, o = i.nativeStringify || JSON.stringify, v = false, h = 0; h < r.length; h += 1) {
+      var l = r[h], u = void 0;
+      try {
+        u = a(l);
+      } catch (n) {}
+      if ("object" == typeof u && null !== u) {
+        v = true;
+        var f = o(u), p = n(u);
+        if (void 0 !== p) {
+          var c = o(p);
+          c !== f ? s.push(c) : s.push(l);
+        } else s.push(l);
+      } else s.push(l);
+    }
+    return {
+      hasJsonLines: v,
+      text: s.join(t)
+    };
+  }
+  function jsonPath(e, r, t, a, n) {
+    var i = arguments.length > 5 && void 0 !== arguments[5] ? arguments[5] : "", s = arguments.length > 6 && void 0 !== arguments[6] && arguments[6], o = "$", l = ".", u = "..", p = "", c = "\\", f = ")", h = "[", v = "@", d = "contains", g = "equal", m = "exists", y = "greater_than", k = "greater_than_or_equal", P = "less_than", b = "less_than_or_equal", S = "not_equal", x = "regex", $ = [ "==", "!=", "<=", ">=", "*=", "=~", "<", ">", "=" ], C = 1e5, w = /^[A-Za-z_$][\w$]*$/;
+    function isObjectLike(e) {
+      return null !== e && "object" == typeof e;
+    }
+    function isPlainObject(e) {
+      if (!isObjectLike(e) || Array.isArray(e)) return false;
+      var r = Object.getPrototypeOf(e);
+      return r === Object.prototype || null === r;
+    }
+    function isQuoteCharacter(e) {
+      return "'" === e || '"' === e;
+    }
+    function isEscaped(e, r) {
+      for (var t = 0, a = r - 1; a >= 0 && e[a] === c; ) t += 1, a -= 1;
+      return t % 2 != 0;
+    }
+    function stripQuotes(e) {
+      var r = e.trim();
+      if (r.length < 2) return r;
+      var t = r[0], a = r[r.length - 1];
+      return isQuoteCharacter(t) && t === a ? r.slice(1, -1).split("\\'").join("'").split('\\"').join('"').split(c + c).join(c) : r;
+    }
+    function appendPath(e, r) {
+      return "number" == typeof r || /^\d+$/.test(String(r)) ? `${e}[${r}]` : w.test(String(r)) ? `${e}.${r}` : `${e}['${String(r).replace(/'/g, "\\'")}']`;
+    }
+    function createCandidate(e, r, t, a) {
+      return {
+        key: t,
+        parent: r,
+        path: a,
+        value: e
+      };
+    }
+    function walkTopLevelChars(e, r) {
+      for (var t = 0, a = 0, n = 0, i = null, s = 0; s < e.length; s += 1) {
+        var o = e[s];
+        if (i) {
+          if (o !== i || isEscaped(e, s) || (i = null), r(s, false)) return;
+        } else if (isQuoteCharacter(o)) {
+          if (i = o, r(s, false)) return;
+        } else {
+          var l = true;
+          if (o === h ? t += 1 : "]" === o ? t -= 1 : "{" === o ? a += 1 : "}" === o ? a -= 1 : "(" === o ? n += 1 : o === f ? n -= 1 : l = false, 
+          r(s, !l && 0 === t && 0 === a && 0 === n)) return;
+        }
+      }
+    }
+    function findClosingBracket(e, r) {
+      for (var t = 0, a = null, n = r; n < e.length; n += 1) {
+        var i = e[n];
+        if (a) i !== a || isEscaped(e, n) || (a = null); else if (isQuoteCharacter(i)) a = i; else if (i !== h) {
+          if ("]" === i && 0 === (t -= 1)) return n;
+        } else t += 1;
+      }
+      return -1;
+    }
+    function splitByTopLevelToken(e, r) {
+      var t = [], a = p, n = new Set;
+      return walkTopLevelChars(e, (function(i, s) {
+        if (!n.has(i)) if (s && e.startsWith(r, i)) {
+          t.push(a.trim()), a = p;
+          for (var o = 1; o < r.length; o += 1) n.add(i + o);
+        } else a += e[i];
+      })), a !== p && t.push(a.trim()), t;
+    }
+    function normalizeFilterPath(e) {
+      var r = e.trim();
+      return r.startsWith(v) && (r = r.slice(1)), r === p ? o : r.startsWith(o) ? r : r.startsWith(l) || r.startsWith(u) || r.startsWith(h) ? `${o}${r}` : `${o}${l}${r}`;
+    }
+    function parseFilterExpression(e) {
+      var r = e.trim();
+      if (r.startsWith("(") && r.endsWith(f)) {
+        for (var t = 0, a = null, n = false, i = 0; i < r.length; i += 1) {
+          var s = r[i];
+          if (a) s !== a || isEscaped(r, i) || (a = null); else if (isQuoteCharacter(s)) a = s; else if ("(" === s) t += 1; else if (s === f && 0 === (t -= 1)) {
+            n = i === r.length - 1;
+            break;
+          }
+        }
+        n && (r = r.slice(1, -1).trim());
+      }
+      var u = splitByTopLevelToken(r, "||");
+      if (u.length > 1) return {
+        conditions: u.map((function(e) {
+          return parseFilterExpression(e);
+        })),
+        operator: "or"
+      };
+      var p = splitByTopLevelToken(r, "&&");
+      if (p.length > 1) return {
+        conditions: p.map((function(e) {
+          return parseFilterExpression(e);
+        })),
+        operator: "and"
+      };
+      if (r.startsWith("!") && !r.startsWith("!=")) return {
+        condition: parseFilterExpression(r.slice(1).trim()),
+        operator: "not"
+      };
+      var c, C, w = (C = null, walkTopLevelChars(c = r, (function(e, r) {
+        if (!r) return false;
+        for (var t = null, a = 0; a < $.length; a += 1) {
+          var n = $[a];
+          c.startsWith(n, e) && (null === t || n.length > t.length) && (t = n);
+        }
+        return null !== t && (C = {
+          index: e,
+          operator: t
+        }, true);
+      })), C);
+      if (!w) return {
+        operator: m,
+        selectorPath: normalizeFilterPath(r)
+      };
+      var W = r.slice(0, w.index).trim(), O = r.slice(w.index + w.operator.length).trim(), A = g;
+      "!=" === w.operator ? A = S : "<" === w.operator ? A = P : "<=" === w.operator ? A = b : ">" === w.operator ? A = y : ">=" === w.operator ? A = k : "*=" === w.operator ? A = d : ("=~" === w.operator || "=" === w.operator && /^\/.*\/[a-z]*$/i.test(O)) && (A = x);
+      var j, E, L = O.trim(), F = L === o || L.startsWith(o + l) || L.startsWith(o + h), M = L === v || L.startsWith(v + l) || L.startsWith(v + h);
+      return F || M ? {
+        comparisonSelectorPath: normalizeFilterPath(L),
+        operator: A,
+        resolveComparisonAgainstRoot: F,
+        selectorPath: normalizeFilterPath(W)
+      } : {
+        comparisonValue: (j = O, E = j.trim(), "true" === E || "false" !== E && ("null" === E ? null : /^-?\d+(?:\.\d+)?$/.test(E) ? Number(E) : /^\/.*\/[a-z]*$/i.test(E) ? toRegExp(E) : stripQuotes(E))),
+        operator: A,
+        selectorPath: normalizeFilterPath(W)
+      };
+    }
+    function parseBracketStep(e, r) {
+      if ("*" === e) return {
+        mode: "wildcard",
+        recursive: r
+      };
+      if (e.startsWith("?")) return {
+        filter: parseFilterExpression(e.slice(1)),
+        mode: "filter",
+        recursive: r
+      };
+      if (/^\(@\.length(?:-\d+)?\)$/.test(e)) {
+        var t = e.match(/^\(@\.length(?:-(\d+))?\)$/);
+        return {
+          mode: "computed-index",
+          recursive: r,
+          subtractLength: t && t[1] ? Number(t[1]) : 0
+        };
+      }
+      var a = function(e) {
+        var r = [], t = p;
+        return walkTopLevelChars(e, (function(a, n) {
+          n && ":" === e[a] ? (r.push(t.trim()), t = p) : t += e[a];
+        })), r.push(t.trim()), r;
+      }(e);
+      if (a.length > 1) {
+        var n = a[0] === p ? void 0 : Number(a[0]);
+        return {
+          mode: "slice",
+          recursive: r,
+          slice: {
+            end: a[1] === p ? void 0 : Number(a[1]),
+            start: n,
+            step: a.length > 2 && a[2] !== p ? Number(a[2]) : 1
+          }
+        };
+      }
+      var i = function(e, r) {
+        var t = [], a = p;
+        return walkTopLevelChars(e, (function(n, i) {
+          i && e[n] === r ? (t.push(a.trim()), a = p) : a += e[n];
+        })), a !== p && t.push(a.trim()), t;
+      }(e, ",");
+      return i.every((function(e) {
+        return /^-?\d+$/.test(e);
+      })) ? {
+        indexes: i.map((function(e) {
+          return Number(e);
+        })),
+        mode: "index",
+        recursive: r
+      } : {
+        mode: "property",
+        properties: i.map((function(e) {
+          return r = e.trim(), /^\/.*\/[a-z]*$/i.test(r) ? toRegExp(r) : stripQuotes(r);
+          var r;
+        })),
+        recursive: r
+      };
+    }
+    function parseJsonPathSelector(e) {
+      var r = [], t = 0;
+      for (e.startsWith(o) && (t = 1); t < e.length; ) {
+        var a = false;
+        if (e.startsWith(u, t) ? (a = true, t += 2) : e[t] === l && (t += 1), t >= e.length) break;
+        if (e[t] !== h) {
+          if ("*" !== e[t]) {
+            for (var n = t; n < e.length && e[n] !== l && e[n] !== h; ) n += 1;
+            var i = e.slice(t, n).trim();
+            i && r.push({
+              mode: "property",
+              properties: [ i ],
+              recursive: a
+            }), t = n;
+          } else r.push({
+            mode: "wildcard",
+            recursive: a
+          }), t += 1;
+        } else {
+          var s = findClosingBracket(e, t);
+          if (-1 === s) throw new Error(`Invalid JSONPath expression: ${e}`);
+          var p = e.slice(t + 1, s).trim();
+          r.push(parseBracketStep(p, a)), t = s + 1;
+        }
+      }
+      return {
+        steps: r
+      };
+    }
+    function buildAppendUpdater(e, r, t) {
+      var a, n = e.trim();
+      if (n.startsWith("{") || n.startsWith(h)) a = r(parseKeywordValue(n)); else {
+        var i = t(n);
+        if (!i || i.shouldReplaceArgument) throw new Error(`Invalid append value: ${e}`);
+        a = i.constantValue;
+      }
+      return function(e) {
+        return Array.isArray(e) ? Array.isArray(a) ? e.concat(a) : e.concat([ a ]) : isPlainObject(e) && isPlainObject(a) ? Object.assign({}, e, a) : "string" == typeof e && "string" == typeof a ? `${e}${a}` : a;
+      };
+    }
+    function buildSetUpdater(e, r, t) {
+      var a = e.trim();
+      if (a.startsWith("replace(") && a.endsWith(f)) return function(e, r) {
+        var t = r(e.slice(8, -1));
+        if ("string" != typeof t.regex || "string" != typeof t.replacement) throw new Error('Invalid replace payload: "regex" and "replacement" must be strings');
+        var a = t.regex.startsWith("/") ? toRegExp(t.regex) : new RegExp(t.regex, t.flags || p), n = parseKeywordValue(t.replacement);
+        return function(e) {
+          return "string" != typeof e ? e : e.replace(a, n);
+        };
+      }(a, r);
+      var n = t(a);
+      if (!n) throw new Error(`Invalid set value: ${e}`);
+      return function(e) {
+        return getJsonSetValue(e, n);
+      };
+    }
+    function getChildCandidates(e) {
+      if (!isObjectLike(e.value)) return [];
+      if (ArrayBuffer.isView(e.value)) return [];
+      for (var r = Object.keys(e.value), t = [], a = 0; a < r.length; a += 1) {
+        var n = r[a];
+        t.push(createCandidate(e.value[n], e.value, n, appendPath(e.path, n)));
+      }
+      return t;
+    }
+    function getRecursiveCandidates(r) {
+      var t = [ r ], a = [ 0 ], n = new WeakSet;
+      isObjectLike(r.value) && n.add(r.value);
+      for (var i = false, s = isObjectLike(r.value) ? 1 : 0, o = getChildCandidates(r), l = 0; l < o.length; l += 1) {
+        if (isObjectLike(o[l].value)) {
+          if (n.has(o[l].value)) continue;
+          if (n.add(o[l].value), (s += 1) >= C) {
+            i = true;
+            break;
+          }
+        }
+        t.push(o[l]), a.push(1);
+      }
+      for (var u = 1; u < t.length && !i; ) {
+        var p = a[u] + 1;
+        if (p > 1e3) {
+          i = true;
+          break;
+        }
+        for (var c = getChildCandidates(t[u]), f = 0; f < c.length; f += 1) {
+          if (isObjectLike(c[f].value)) {
+            if (n.has(c[f].value)) continue;
+            if (n.add(c[f].value), (s += 1) >= C) {
+              i = true;
+              break;
+            }
+          }
+          t.push(c[f]), a.push(p);
+        }
+        u += 1;
+      }
+      return i && logMessage(e, "JSONPath recursive descent exceeded its traversal budget, results may be incomplete"), 
+      t;
+    }
+    function resolveIndex(e, r) {
+      return r < 0 ? e + r : r;
+    }
+    function applyDirectStep(e, r) {
+      var t = [];
+      if ("property" === r.mode) {
+        if (!isObjectLike(e.value) || !r.properties) return t;
+        for (var a = new Set, n = 0; n < r.properties.length; n += 1) {
+          var i = r.properties[n];
+          if (i instanceof RegExp) for (var s = Object.keys(e.value), o = 0; o < s.length; o += 1) {
+            var l = s[o];
+            i.lastIndex = 0, i.test(l) && !a.has(l) && (a.add(l), t.push(createCandidate(e.value[l], e.value, l, appendPath(e.path, l))));
+          } else !a.has(i) && Object.prototype.hasOwnProperty.call(e.value, i) && (a.add(i), 
+          t.push(createCandidate(e.value[i], e.value, i, appendPath(e.path, i))));
+        }
+        return t;
+      }
+      if ("wildcard" === r.mode) return getChildCandidates(e);
+      if ("index" === r.mode) {
+        if (!Array.isArray(e.value) || !r.indexes) return t;
+        for (var u = 0; u < r.indexes.length; u += 1) {
+          var p = resolveIndex(e.value.length, r.indexes[u]);
+          p >= 0 && p < e.value.length && t.push(createCandidate(e.value[p], e.value, p, appendPath(e.path, p)));
+        }
+        return t;
+      }
+      if ("computed-index" === r.mode) {
+        if (!Array.isArray(e.value)) return t;
+        var c = e.value.length - (r.subtractLength || 0);
+        return c >= 0 && c < e.value.length && t.push(createCandidate(e.value[c], e.value, c, appendPath(e.path, c))), 
+        t;
+      }
+      if ("slice" === r.mode) {
+        if (!Array.isArray(e.value) || !r.slice) return t;
+        for (var f = function(e, r) {
+          var t, a, n = [], i = void 0 === r.step ? 1 : r.step;
+          if (0 === i) return n;
+          if (t = void 0 === r.start ? i > 0 ? 0 : e - 1 : resolveIndex(e, r.start), a = void 0 === r.end ? i > 0 ? e : -1 : resolveIndex(e, r.end), 
+          i > 0) {
+            for (var s = Math.max(0, t); s < Math.min(e, a); s += i) n.push(s);
+            return n;
+          }
+          for (var o = Math.min(e - 1, t); o > Math.max(-1, a); o += i) n.push(o);
+          return n;
+        }(e.value.length, r.slice), h = 0; h < f.length; h += 1) {
+          var v = f[h];
+          t.push(createCandidate(e.value[v], e.value, v, appendPath(e.path, v)));
+        }
+      }
+      return t;
+    }
+    function evaluateSelector(e, t) {
+      function matchesFilterValue(e, t) {
+        if ("conditions" in t) return "and" === t.operator ? t.conditions.every((function(r) {
+          return matchesFilterValue(e, r);
+        })) : t.conditions.some((function(r) {
+          return matchesFilterValue(e, r);
+        }));
+        if ("condition" in t) return !matchesFilterValue(e, t.condition);
+        var a = evaluateSelector(e, parseJsonPathSelector(t.selectorPath));
+        if (t.operator === m) return a.length > 0;
+        var n = t.comparisonValue;
+        if (t.comparisonSelectorPath) {
+          var i = evaluateSelector(t.resolveComparisonAgainstRoot ? r : e, parseJsonPathSelector(t.comparisonSelectorPath));
+          if (0 === i.length) return false;
+          n = i[0].value;
+        }
+        for (var s = 0; s < a.length; s += 1) {
+          var o = a[s].value;
+          if (t.operator !== d) {
+            if (t.operator !== x) {
+              if (t.operator === g && o === n) return true;
+              if (t.operator === S && o !== n) return true;
+              if (t.operator === P && o < n) return true;
+              if (t.operator === b && o <= n) return true;
+              if (t.operator === y && o > n) return true;
+              if (t.operator === k && o >= n) return true;
+            } else if ("string" == typeof o && n instanceof RegExp && (n.lastIndex = 0, n.test(o))) return true;
+          } else if ("string" == typeof o && o.includes(String(n))) return true;
+        }
+        return false;
+      }
+      function applyFilterStep(e, r) {
+        for (var t = [], a = 0; a < e.length; a += 1) {
+          var n = e[a];
+          if (Array.isArray(n.value)) for (var i = 0; i < n.value.length; i += 1) matchesFilterValue(n.value[i], r) && t.push(createCandidate(n.value[i], n.value, i, appendPath(n.path, i))); else matchesFilterValue(n.value, r) && t.push(n);
+        }
+        return t;
+      }
+      for (var a = [ createCandidate(e, null, null, o) ], n = 0; n < t.steps.length; n += 1) {
+        var i = t.steps[n];
+        if ("filter" === i.mode && i.filter) {
+          var s = a;
+          if (i.recursive) {
+            s = [];
+            for (var l = 0; l < a.length; l += 1) for (var u = getRecursiveCandidates(a[l]), p = 0; p < u.length; p += 1) s.push(u[p]);
+          }
+          a = applyFilterStep(s, i.filter);
+        } else {
+          for (var c = [], f = 0; f < a.length; f += 1) for (var h = a[f], v = i.recursive ? getRecursiveCandidates(h) : [ h ], $ = 0; $ < v.length; $ += 1) for (var C = applyDirectStep(v[$], i), w = 0; w < C.length; w += 1) c.push(C[w]);
+          a = c;
+        }
+      }
+      return a;
+    }
+    var W = false;
+    function markMutated() {
+      W = true;
+    }
+    if (!isObjectLike(r)) return r;
+    var O, A = (O = a) && O.nativeParse ? O.nativeParse : JSON.parse, j = function(e) {
+      return e && e.nativeStringify ? e.nativeStringify : JSON.stringify;
+    }(a), E = (new Error).stack || "";
+    if (i && !matchStackTrace(i, E)) return r;
+    if (!t) return logMessage(e, `${window.location.hostname}\n${j(r, null, 2)}\nStack trace:\n${E}`, true), 
+    logMessage(e, r, true, false), r;
+    try {
+      for (var L = function(e, r, t) {
+        var a, n, i = function(e) {
+          var r = -1, t = "remove", a = 0;
+          return walkTopLevelChars(e, (function(n, i) {
+            return !!i && (e.startsWith("+=", n) ? (r = n, t = "append", a = 2, !0) : "=" === e[n] && (r = n, 
+            t = "set", a = 1, !0));
+          })), -1 === r ? {
+            mode: "remove",
+            selectorPart: e.trim(),
+            valuePart: p
+          } : {
+            mode: t,
+            selectorPart: e.slice(0, r).trim(),
+            valuePart: e.slice(r + a).trim()
+          };
+        }(e), s = function(e) {
+          for (var r = [], t = e.trim(); t.startsWith("[?"); ) {
+            var a = findClosingBracket(t, 0);
+            if (-1 === a) break;
+            var n = t.slice(1, a);
+            r.push(parseFilterExpression(n.slice(1))), t = t.slice(a + 1).trim();
+          }
+          return {
+            guards: r,
+            selectorPart: t
+          };
+        }(i.selectorPart), c = parseJsonPathSelector((a = s.selectorPart, (n = a.trim()) === p ? o : n.startsWith(o) ? n : n.startsWith(l) || n.startsWith(h) || n.startsWith(u) ? `${o}${n}` : `${o}${l}${n}`)), f = {
+          mode: i.mode
+        };
+        return "append" === i.mode ? f = {
+          mode: "append",
+          updater: buildAppendUpdater(i.valuePart, r, t)
+        } : "set" === i.mode && (f = {
+          mode: "set",
+          updater: buildSetUpdater(i.valuePart, r, t)
+        }), {
+          guards: s.guards,
+          mutation: f,
+          selector: c
+        };
+      }(t, A, (function(r) {
+        return parseJsonSetArgumentValue(e, r, A);
+      })), F = 0; F < L.guards.length; F += 1) {
+        if (0 === evaluateSelector(r, {
+          steps: [ {
+            filter: L.guards[F],
+            mode: "filter",
+            recursive: !1
+          } ]
+        }).length) return r;
+      }
+      var M = evaluateSelector(r, L.selector);
+      if (s) return M.length > 0 && n && n(), r;
+      if (!("remove" === L.mutation.mode || "string" == typeof e.name && e.name.startsWith("trusted-"))) return logMessage(e, "JSONPath set and append operations are allowed only in trusted scriptlets"), 
+      r;
+      if ("remove" === L.mutation.mode) return function(e) {
+        for (var r = new Set, t = new Map, a = 0; a < e.length; a += 1) {
+          var n = e[a];
+          if (null !== n.parent && null !== n.key && !r.has(n.path)) if (r.add(n.path), Array.isArray(n.parent)) {
+            var i = t.get(n.parent) || [];
+            i.push(Number(n.key)), t.set(n.parent, i);
+          } else delete n.parent[n.key], markMutated();
+        }
+        t.forEach((function(e, r) {
+          for (var t = Array.from(new Set(e)).sort((function(e, r) {
+            return r - e;
+          })), a = 0; a < t.length; a += 1) {
+            var n = t[a];
+            n >= 0 && n < r.length && (r.splice(n, 1), markMutated());
+          }
+        }));
+      }(M), W && n && n(), r;
+      L.mutation.updater && (r = function(e, r, t) {
+        for (var a = new Set, n = e, i = 0; i < r.length; i += 1) {
+          var s = r[i];
+          a.has(s.path) || (a.add(s.path), null !== s.parent || null !== s.key || s.path !== o ? null !== s.parent && null !== s.key && (s.parent[s.key] = t(s.parent[s.key]), 
+          markMutated()) : (n = t(n), markMutated()));
+        }
+        return n;
+      }(r, M, L.mutation.updater), W && n && n());
+    } catch (r) {
+      logMessage(e, `JSONPath processing failed for expression '${t}': ${r.message}`);
+    }
+    return r;
+  }
+  function matchesJsonPath(n, t, o, r) {
+    if (!o) return true;
+    var a = false;
+    return jsonPath(n, t, o, r, (function() {
+      a = !0;
+    }), arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : "", true), 
+    a;
+  }
+  function resolveJsonSyntaxMode(t, r) {
+    var e = "legacy", o = "jsonpath", s = "string" == typeof r ? r.trim().toLowerCase() : "";
+    if (s === e || s === o) return {
+      mode: s
+    };
+    var a = "string" == typeof t ? t.trim() : "";
+    return a.startsWith("$") || a.startsWith("[?") || a.startsWith(".") ? {
+      mode: o
+    } : {
+      mode: e
+    };
+  }
+  function buildJsonPathExpression(e, i) {
+    var r = e.trim();
+    if ("" === r) return r;
+    for (var f = 0, l = 0, s = 0, n = null, t = 0; t < r.length; t += 1) {
+      var o = r[t];
+      if (n) {
+        if (o === n) {
+          for (var u = 0, a = t - 1; a >= 0 && "\\" === r[a]; ) u += 1, a -= 1;
+          u % 2 == 0 && (n = null);
+        }
+      } else if ("'" !== o && '"' !== o) {
+        if ("[" !== o) {
+          if ("]" !== o) {
+            if ("{" !== o) {
+              if ("}" !== o) {
+                if ("(" !== o) {
+                  if (")" !== o) {
+                    if (0 === f && 0 === l && 0 === s && (r.startsWith("+=", t) || "=" === o)) return r;
+                  } else s -= 1;
+                } else s += 1;
+              } else l -= 1;
+            } else l += 1;
+          } else f -= 1;
+        } else f += 1;
+      } else n = o;
+    }
+    return "$remove$" === i ? r : void 0 === i ? "" : `${r}=${String(i)}`;
+  }
+  var updatedArgs = args ? [].concat(source).concat(args) : [ source ];
+  try {
+    trustedJsonSet.apply(this, updatedArgs);
     if (source.uniqueId) {
       Object.defineProperty(Window.prototype.toString, uniqueIdentifier, {
         value: flag,
@@ -8755,6 +10605,132 @@ const implementations={"preventSetTimeout":function preventSetTimeout(source, ar
   var updatedArgs = args ? [].concat(source).concat(args) : [ source ];
   try {
     jsonPruneFetchResponse.apply(this, updatedArgs);
+    if (source.uniqueId) {
+      Object.defineProperty(Window.prototype.toString, uniqueIdentifier, {
+        value: flag,
+        enumerable: false,
+        writable: false,
+        configurable: false
+      });
+    }
+  } catch (e) {
+    console.log(e);
+  }
+},
+"setLocalStorageItem":function setLocalStorageItem(source, args) {
+  var flag = "done";
+  var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
+  if (source.uniqueId) {
+    if (Window.prototype.toString[uniqueIdentifier] === flag) {
+      return;
+    }
+  }
+  function setLocalStorageItem(source, key, value) {
+    if (typeof key === "undefined") {
+      logMessage(source, "Item key should be specified.");
+      return;
+    }
+    var validValue;
+    try {
+      validValue = getLimitedStorageItemValue(value);
+    } catch (_unused) {
+      logMessage(source, `Invalid storage item value: '${value}'`);
+      return;
+    }
+    var {localStorage: localStorage} = window;
+    if (validValue === "$remove$") {
+      removeStorageItem(source, localStorage, key);
+    } else {
+      setStorageItem(source, localStorage, key, validValue);
+    }
+    hit(source);
+  }
+  function hit(e) {
+    if (e.verbose) {
+      try {
+        var n = console.trace.bind(console), i = "[AdGuard] ";
+        "corelibs" === e.engine ? i += e.ruleText : (e.domainName && (i += `${e.domainName}`), 
+        e.args ? i += `#%#//scriptlet('${e.name}', '${e.args.join("', '")}')` : i += `#%#//scriptlet('${e.name}')`), 
+        n && n(i);
+      } catch (e) {}
+      "function" == typeof window.__debug && window.__debug(e);
+    }
+  }
+  function logMessage(e, o) {
+    var r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2], a = !(arguments.length > 3 && void 0 !== arguments[3]) || arguments[3], {name: n, verbose: g} = e;
+    if (r || g) {
+      var i = console.log;
+      a ? i(`${n}: ${o}`) : Array.isArray(o) ? i(`${n}:`, ...o) : i(`${n}:`, o);
+    }
+  }
+  function nativeIsNaN(N) {
+    return (Number.isNaN || window.isNaN)(N);
+  }
+  function setStorageItem(e, t, s, a) {
+    try {
+      t.setItem(s, a);
+    } catch (t) {
+      var o = `Unable to set storage item due to: ${t.message}`;
+      logMessage(e, o);
+    }
+  }
+  function removeStorageItem(e, t, o) {
+    try {
+      if (o.startsWith("/") && (o.endsWith("/") || o.endsWith("/i")) && isValidStrPattern(o)) {
+        var r = toRegExp(o);
+        Object.keys(t).forEach((function(e) {
+          r.test(e) && t.removeItem(e);
+        }));
+      } else t.removeItem(o);
+    } catch (t) {
+      var s = `Unable to remove storage item due to: ${t.message}`;
+      logMessage(e, s);
+    }
+  }
+  function getLimitedStorageItemValue(e) {
+    if ("string" != typeof e) throw new Error("Invalid value");
+    var r;
+    if (new Set([ "undefined", "false", "true", "null", "", "yes", "no", "on", "off", "accept", "accepted", "reject", "rejected", "allowed", "denied", "forbidden", "forever" ]).has(e.toLowerCase())) r = e; else if ("emptyArr" === e) r = "[]"; else if ("emptyObj" === e) r = "{}"; else if (/^\d+$/.test(e)) {
+      if (r = parseFloat(e), nativeIsNaN(r)) throw new Error("Invalid value");
+      if (Math.abs(r) > 32767) throw new Error("Invalid value");
+    } else {
+      if ("$remove$" !== e) throw new Error("Invalid value");
+      r = "$remove$";
+    }
+    return r;
+  }
+  function isValidStrPattern(e) {
+    var t, n = escapeRegExp(e);
+    "/" === e[0] && "/" === e[e.length - 1] && (n = e.slice(1, -1));
+    try {
+      t = new RegExp(n), t = !0;
+    } catch (e) {
+      t = false;
+    }
+    return t;
+  }
+  function toRegExp(e) {
+    var r = e || "", t = "/";
+    if ("" === r) return new RegExp(".?");
+    var n, i, s = r.lastIndexOf(t), a = r.substring(s + 1), g = r.substring(0, s + 1), u = (i = a, 
+    (n = g).startsWith(t) && n.endsWith(t) && !n.endsWith("\\/") && function(e) {
+      if (!e) return false;
+      try {
+        return new RegExp("", e), !0;
+      } catch (e) {
+        return false;
+      }
+    }(i) ? i : "");
+    if (r.startsWith(t) && r.endsWith(t) || u) return new RegExp((u ? g : r).slice(1, -1), u);
+    var c = r.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(c);
+  }
+  function escapeRegExp(e) {
+    return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+  var updatedArgs = args ? [].concat(source).concat(args) : [ source ];
+  try {
+    setLocalStorageItem.apply(this, updatedArgs);
     if (source.uniqueId) {
       Object.defineProperty(Window.prototype.toString, uniqueIdentifier, {
         value: flag,
@@ -11618,6 +13594,92 @@ const implementations={"preventSetTimeout":function preventSetTimeout(source, ar
     console.log(e);
   }
 },
+"preventBab":function preventBab(source, args) {
+  var flag = "done";
+  var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
+  if (source.uniqueId) {
+    if (Window.prototype.toString[uniqueIdentifier] === flag) {
+      return;
+    }
+  }
+  function preventBab(source) {
+    var nativeSetTimeout = window.setTimeout;
+    var babRegex = /\.bab_elementid.$/;
+    var timeoutWrapper = function timeoutWrapper(callback) {
+      if (typeof callback !== "string" || !babRegex.test(callback)) {
+        for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+          args[_key - 1] = arguments[_key];
+        }
+        return nativeSetTimeout.apply(window, [ callback, ...args ]);
+      }
+      hit(source);
+    };
+    window.setTimeout = timeoutWrapper;
+    var signatures = [ [ "blockadblock" ], [ "babasbm" ], [ /getItem\('babn'\)/ ], [ "getElementById", "String.fromCharCode", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", "charAt", "DOMContentLoaded", "AdBlock", "addEventListener", "doScroll", "fromCharCode", "<<2|r>>4", "sessionStorage", "clientWidth", "localStorage", "Math", "random" ] ];
+    var check = function check(str) {
+      if (typeof str !== "string") {
+        return false;
+      }
+      for (var i = 0; i < signatures.length; i += 1) {
+        var tokens = signatures[i];
+        var match = 0;
+        for (var j = 0; j < tokens.length; j += 1) {
+          var token = tokens[j];
+          var found = token instanceof RegExp ? token.test(str) : str.includes(token);
+          if (found) {
+            match += 1;
+          }
+        }
+        if (match / tokens.length >= .8) {
+          return true;
+        }
+      }
+      return false;
+    };
+    var nativeEval = window.eval;
+    var evalWrapper = function evalWrapper(str) {
+      if (!check(str)) {
+        return nativeEval(str);
+      }
+      hit(source);
+      var bodyEl = document.body;
+      if (bodyEl) {
+        bodyEl.style.removeProperty("visibility");
+      }
+      var el = document.getElementById("babasbmsgx");
+      if (el) {
+        el.parentNode.removeChild(el);
+      }
+    };
+    window.eval = evalWrapper.bind(window);
+    window.eval.toString = nativeEval.toString.bind(nativeEval);
+  }
+  function hit(e) {
+    if (e.verbose) {
+      try {
+        var n = console.trace.bind(console), i = "[AdGuard] ";
+        "corelibs" === e.engine ? i += e.ruleText : (e.domainName && (i += `${e.domainName}`), 
+        e.args ? i += `#%#//scriptlet('${e.name}', '${e.args.join("', '")}')` : i += `#%#//scriptlet('${e.name}')`), 
+        n && n(i);
+      } catch (e) {}
+      "function" == typeof window.__debug && window.__debug(e);
+    }
+  }
+  var updatedArgs = args ? [].concat(source).concat(args) : [ source ];
+  try {
+    preventBab.apply(this, updatedArgs);
+    if (source.uniqueId) {
+      Object.defineProperty(Window.prototype.toString, uniqueIdentifier, {
+        value: flag,
+        enumerable: false,
+        writable: false,
+        configurable: false
+      });
+    }
+  } catch (e) {
+    console.log(e);
+  }
+},
 "disableNewtabLinks":function disableNewtabLinks(source, args) {
   var flag = "done";
   var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
@@ -12719,437 +14781,6 @@ const implementations={"preventSetTimeout":function preventSetTimeout(source, ar
     console.log(e);
   }
 },
-"m3uPrune":function m3uPrune(source, args) {
-  var flag = "done";
-  var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
-  if (source.uniqueId) {
-    if (Window.prototype.toString[uniqueIdentifier] === flag) {
-      return;
-    }
-  }
-  function m3uPrune(source, propsToRemove) {
-    var urlToMatch = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "";
-    var verbose = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
-    if (typeof Reflect === "undefined" || typeof fetch === "undefined" || typeof Proxy === "undefined" || typeof Response === "undefined") {
-      return;
-    }
-    var shouldPruneResponse = false;
-    var shouldLogContent = verbose === "true";
-    var urlMatchRegexp = toRegExp(urlToMatch);
-    var SEGMENT_MARKER = "#";
-    var AD_MARKER = {
-      ASSET: "#EXT-X-ASSET:",
-      CUE: "#EXT-X-CUE:",
-      CUE_IN: "#EXT-X-CUE-IN",
-      DISCONTINUITY: "#EXT-X-DISCONTINUITY",
-      EXTINF: "#EXTINF",
-      EXTM3U: "#EXTM3U",
-      SCTE35: "#EXT-X-SCTE35:"
-    };
-    var COMCAST_AD_MARKER = {
-      AD: "-AD-",
-      VAST: "-VAST-",
-      VMAP_AD: "-VMAP-AD-",
-      VMAP_AD_BREAK: "#EXT-X-VMAP-AD-BREAK:"
-    };
-    var TAGS_ALLOWLIST = [ "#EXT-X-TARGETDURATION", "#EXT-X-MEDIA-SEQUENCE", "#EXT-X-DISCONTINUITY-SEQUENCE", "#EXT-X-ENDLIST", "#EXT-X-PLAYLIST-TYPE", "#EXT-X-I-FRAMES-ONLY", "#EXT-X-MEDIA", "#EXT-X-STREAM-INF", "#EXT-X-I-FRAME-STREAM-INF", "#EXT-X-SESSION-DATA", "#EXT-X-SESSION-KEY", "#EXT-X-INDEPENDENT-SEGMENTS", "#EXT-X-START" ];
-    var isAllowedTag = function isAllowedTag(str) {
-      return TAGS_ALLOWLIST.some((function(el) {
-        return str.startsWith(el);
-      }));
-    };
-    var _pruneExtinfFromVmapBlock = function pruneExtinfFromVmapBlock(lines, i) {
-      var array = lines.slice();
-      var index = i;
-      if (array[index].includes(AD_MARKER.EXTINF)) {
-        array[index] = undefined;
-        index += 1;
-        if (array[index].includes(AD_MARKER.DISCONTINUITY)) {
-          array[index] = undefined;
-          index += 1;
-          var prunedExtinf = _pruneExtinfFromVmapBlock(array, index);
-          array = prunedExtinf.array;
-          index = prunedExtinf.index;
-        }
-      }
-      return {
-        array: array,
-        index: index
-      };
-    };
-    var pruneVmapBlock = function pruneVmapBlock(lines) {
-      var array = lines.slice();
-      for (var i = 0; i < array.length - 1; i += 1) {
-        if (array[i].includes(COMCAST_AD_MARKER.VMAP_AD) || array[i].includes(COMCAST_AD_MARKER.VAST) || array[i].includes(COMCAST_AD_MARKER.AD)) {
-          array[i] = undefined;
-          if (array[i + 1].includes(AD_MARKER.EXTINF)) {
-            i += 1;
-            var prunedExtinf = _pruneExtinfFromVmapBlock(array, i);
-            array = prunedExtinf.array;
-            i = prunedExtinf.index - 1;
-          }
-        }
-      }
-      return array;
-    };
-    var pruneSpliceoutBlock = function pruneSpliceoutBlock(line, index, array) {
-      if (!line.startsWith(AD_MARKER.CUE)) {
-        return line;
-      }
-      line = undefined;
-      index += 1;
-      if (array[index].startsWith(AD_MARKER.ASSET)) {
-        array[index] = undefined;
-        index += 1;
-      }
-      if (array[index].startsWith(AD_MARKER.SCTE35)) {
-        array[index] = undefined;
-        index += 1;
-      }
-      if (array[index].startsWith(AD_MARKER.CUE_IN)) {
-        array[index] = undefined;
-        index += 1;
-      }
-      if (array[index].startsWith(AD_MARKER.SCTE35)) {
-        array[index] = undefined;
-      }
-      return line;
-    };
-    var removeM3ULineRegexp = toRegExp(propsToRemove);
-    var pruneInfBlock = function pruneInfBlock(line, index, array) {
-      if (!line.startsWith(AD_MARKER.EXTINF)) {
-        return line;
-      }
-      if (!removeM3ULineRegexp.test(array[index + 1])) {
-        return line;
-      }
-      if (!isAllowedTag(array[index])) {
-        array[index] = undefined;
-      }
-      index += 1;
-      if (!isAllowedTag(array[index])) {
-        array[index] = undefined;
-      }
-      index += 1;
-      if (array[index].startsWith(AD_MARKER.DISCONTINUITY)) {
-        array[index] = undefined;
-      }
-      return line;
-    };
-    var pruneSegments = function pruneSegments(lines) {
-      for (var i = 0; i < lines.length - 1; i += 1) {
-        var _lines$i;
-        if ((_lines$i = lines[i]) !== null && _lines$i !== void 0 && _lines$i.startsWith(SEGMENT_MARKER) && removeM3ULineRegexp.test(lines[i])) {
-          var segmentName = lines[i].substring(0, lines[i].indexOf(":"));
-          if (!segmentName) {
-            return lines;
-          }
-          lines[i] = undefined;
-          i += 1;
-          for (var j = i; j < lines.length; j += 1) {
-            if (!lines[j].includes(segmentName) && !isAllowedTag(lines[j])) {
-              lines[j] = undefined;
-            } else {
-              i = j - 1;
-              break;
-            }
-          }
-        }
-      }
-      return lines;
-    };
-    var isM3U = function isM3U(text) {
-      if (typeof text === "string") {
-        var trimmedText = text.trim();
-        return trimmedText.startsWith(AD_MARKER.EXTM3U) || trimmedText.startsWith(COMCAST_AD_MARKER.VMAP_AD_BREAK);
-      }
-      return false;
-    };
-    var isPruningNeeded = function isPruningNeeded(text, regexp) {
-      return isM3U(text) && regexp.test(text);
-    };
-    var pruneM3U = function pruneM3U(text) {
-      if (shouldLogContent) {
-        logMessage(source, `Original M3U content:\n${text}`);
-      }
-      var lines = text.split(/\r?\n/);
-      if (text.includes(COMCAST_AD_MARKER.VMAP_AD_BREAK)) {
-        lines = pruneVmapBlock(lines);
-        lines = lines.filter((function(l) {
-          return !!l;
-        })).join("\n");
-        if (shouldLogContent) {
-          logMessage(source, `Modified M3U content:\n${lines}`);
-        }
-        return lines;
-      }
-      lines = pruneSegments(lines);
-      lines = lines.map((function(line, index, array) {
-        if (typeof line === "undefined") {
-          return line;
-        }
-        line = pruneSpliceoutBlock(line, index, array);
-        if (typeof line !== "undefined") {
-          line = pruneInfBlock(line, index, array);
-        }
-        return line;
-      })).filter((function(l) {
-        return !!l;
-      })).join("\n");
-      if (shouldLogContent) {
-        logMessage(source, `Modified M3U content:\n${lines}`);
-      }
-      return lines;
-    };
-    var nativeOpen = window.XMLHttpRequest.prototype.open;
-    var nativeSend = window.XMLHttpRequest.prototype.send;
-    var xhrData;
-    var openWrapper = function openWrapper(target, thisArg, args) {
-      xhrData = getXhrData.apply(null, args);
-      if (matchRequestProps(source, urlToMatch, xhrData)) {
-        thisArg.shouldBePruned = true;
-      }
-      if (thisArg.shouldBePruned) {
-        thisArg.collectedHeaders = [];
-        var setRequestHeaderWrapper = function setRequestHeaderWrapper(target, thisArg, args) {
-          thisArg.collectedHeaders.push(args);
-          return Reflect.apply(target, thisArg, args);
-        };
-        var setRequestHeaderHandler = {
-          apply: setRequestHeaderWrapper
-        };
-        thisArg.setRequestHeader = new Proxy(thisArg.setRequestHeader, setRequestHeaderHandler);
-      }
-      return Reflect.apply(target, thisArg, args);
-    };
-    var sendWrapper = function sendWrapper(target, thisArg, args) {
-      var allowedResponseTypeValues = [ "", "text" ];
-      if (!thisArg.shouldBePruned || !allowedResponseTypeValues.includes(thisArg.responseType)) {
-        return Reflect.apply(target, thisArg, args);
-      }
-      var forgedRequest = new XMLHttpRequest;
-      forgedRequest.addEventListener("readystatechange", (function() {
-        if (forgedRequest.readyState !== 4) {
-          return;
-        }
-        var {readyState: readyState, response: response, responseText: responseText, responseURL: responseURL, responseXML: responseXML, status: status, statusText: statusText} = forgedRequest;
-        var content = responseText || response;
-        if (typeof content !== "string") {
-          return;
-        }
-        if (!propsToRemove) {
-          if (isM3U(response)) {
-            var message = `XMLHttpRequest.open() URL: ${responseURL}\nresponse: ${response}`;
-            logMessage(source, message);
-          }
-        } else {
-          shouldPruneResponse = isPruningNeeded(response, removeM3ULineRegexp);
-        }
-        var responseContent = shouldPruneResponse ? pruneM3U(response) : response;
-        Object.defineProperties(thisArg, {
-          readyState: {
-            value: readyState,
-            writable: false
-          },
-          responseURL: {
-            value: responseURL,
-            writable: false
-          },
-          responseXML: {
-            value: responseXML,
-            writable: false
-          },
-          status: {
-            value: status,
-            writable: false
-          },
-          statusText: {
-            value: statusText,
-            writable: false
-          },
-          response: {
-            value: responseContent,
-            writable: false
-          },
-          responseText: {
-            value: responseContent,
-            writable: false
-          }
-        });
-        setTimeout((function() {
-          var stateEvent = new Event("readystatechange");
-          thisArg.dispatchEvent(stateEvent);
-          var loadEvent = new Event("load");
-          thisArg.dispatchEvent(loadEvent);
-          var loadEndEvent = new Event("loadend");
-          thisArg.dispatchEvent(loadEndEvent);
-        }), 1);
-        hit(source);
-      }));
-      nativeOpen.apply(forgedRequest, [ xhrData.method, xhrData.url ]);
-      thisArg.collectedHeaders.forEach((function(header) {
-        var name = header[0];
-        var value = header[1];
-        forgedRequest.setRequestHeader(name, value);
-      }));
-      thisArg.collectedHeaders = [];
-      try {
-        Reflect.apply(nativeSend, forgedRequest, args);
-      } catch (_unused) {
-        return Reflect.apply(target, thisArg, args);
-      }
-      return undefined;
-    };
-    var openHandler = {
-      apply: openWrapper
-    };
-    var sendHandler = {
-      apply: sendWrapper
-    };
-    XMLHttpRequest.prototype.open = new Proxy(XMLHttpRequest.prototype.open, openHandler);
-    XMLHttpRequest.prototype.send = new Proxy(XMLHttpRequest.prototype.send, sendHandler);
-    var nativeFetch = window.fetch;
-    var fetchWrapper = async function fetchWrapper(target, thisArg, args) {
-      var fetchURL = args[0] instanceof Request ? args[0].url : args[0];
-      if (typeof fetchURL !== "string" || fetchURL.length === 0) {
-        return Reflect.apply(target, thisArg, args);
-      }
-      if (urlMatchRegexp.test(fetchURL)) {
-        var response = await nativeFetch(...args);
-        var clonedResponse = response.clone();
-        var responseText = await response.text();
-        if (!propsToRemove && isM3U(responseText)) {
-          var message = `fetch URL: ${fetchURL}\nresponse text: ${responseText}`;
-          logMessage(source, message);
-          return clonedResponse;
-        }
-        if (isPruningNeeded(responseText, removeM3ULineRegexp)) {
-          var prunedText = pruneM3U(responseText);
-          hit(source);
-          return new Response(prunedText, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: response.headers
-          });
-        }
-        return clonedResponse;
-      }
-      return Reflect.apply(target, thisArg, args);
-    };
-    var fetchHandler = {
-      apply: fetchWrapper
-    };
-    window.fetch = new Proxy(window.fetch, fetchHandler);
-  }
-  function hit(e) {
-    if (e.verbose) {
-      try {
-        var n = console.trace.bind(console), i = "[AdGuard] ";
-        "corelibs" === e.engine ? i += e.ruleText : (e.domainName && (i += `${e.domainName}`), 
-        e.args ? i += `#%#//scriptlet('${e.name}', '${e.args.join("', '")}')` : i += `#%#//scriptlet('${e.name}')`), 
-        n && n(i);
-      } catch (e) {}
-      "function" == typeof window.__debug && window.__debug(e);
-    }
-  }
-  function toRegExp(e) {
-    var r = e || "", t = "/";
-    if ("" === r) return new RegExp(".?");
-    var n, i, s = r.lastIndexOf(t), a = r.substring(s + 1), g = r.substring(0, s + 1), u = (i = a, 
-    (n = g).startsWith(t) && n.endsWith(t) && !n.endsWith("\\/") && function(e) {
-      if (!e) return false;
-      try {
-        return new RegExp("", e), !0;
-      } catch (e) {
-        return false;
-      }
-    }(i) ? i : "");
-    if (r.startsWith(t) && r.endsWith(t) || u) return new RegExp((u ? g : r).slice(1, -1), u);
-    var c = r.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp(c);
-  }
-  function logMessage(e, o) {
-    var r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2], a = !(arguments.length > 3 && void 0 !== arguments[3]) || arguments[3], {name: n, verbose: g} = e;
-    if (r || g) {
-      var i = console.log;
-      a ? i(`${n}: ${o}`) : Array.isArray(o) ? i(`${n}:`, ...o) : i(`${n}:`, o);
-    }
-  }
-  function getXhrData(r, t, a, e, n) {
-    return {
-      method: r,
-      url: t,
-      async: a,
-      user: e,
-      password: n
-    };
-  }
-  function matchRequestProps(e, t, r) {
-    if ("" === t || "*" === t) return true;
-    var a, s = parseMatchProps(t);
-    if (isValidParsedData(s)) {
-      var n = getMatchPropsData(s);
-      a = Object.keys(n).every((function(e) {
-        var t = n[e], a = r[e];
-        return Object.prototype.hasOwnProperty.call(r, e) && "string" == typeof a && (null == t ? void 0 : t.test(a));
-      }));
-    } else logMessage(e, `Invalid parameter: ${t}`), a = false;
-    return a;
-  }
-  function getMatchPropsData(t) {
-    var a = {};
-    return Object.keys(t).forEach((function(c) {
-      a[c] = toRegExp(t[c]);
-    })), a;
-  }
-  function getRequestProps() {
-    return [ "url", "method", "headers", "body", "credentials", "cache", "redirect", "referrer", "referrerPolicy", "integrity", "keepalive", "signal", "mode" ];
-  }
-  function isValidParsedData(t) {
-    return Object.values(t).every((function(t) {
-      return isValidStrPattern(t);
-    }));
-  }
-  function parseMatchProps(e) {
-    var r = {};
-    return e.split(" ").forEach((function(e) {
-      var n = e.indexOf(":"), i = e.slice(0, n);
-      if (function(e) {
-        return getRequestProps().includes(e);
-      }(i)) {
-        var s = e.slice(n + 1);
-        r[i] = s;
-      } else r.url = e;
-    })), r;
-  }
-  function isValidStrPattern(e) {
-    var t, n = escapeRegExp(e);
-    "/" === e[0] && "/" === e[e.length - 1] && (n = e.slice(1, -1));
-    try {
-      t = new RegExp(n), t = !0;
-    } catch (e) {
-      t = false;
-    }
-    return t;
-  }
-  function escapeRegExp(e) {
-    return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-  var updatedArgs = args ? [].concat(source).concat(args) : [ source ];
-  try {
-    m3uPrune.apply(this, updatedArgs);
-    if (source.uniqueId) {
-      Object.defineProperty(Window.prototype.toString, uniqueIdentifier, {
-        value: flag,
-        enumerable: false,
-        writable: false,
-        configurable: false
-      });
-    }
-  } catch (e) {
-    console.log(e);
-  }
-},
 "trustedSetSessionStorageItem":function trustedSetSessionStorageItem(source, args) {
   var flag = "done";
   var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
@@ -13487,6 +15118,106 @@ const implementations={"preventSetTimeout":function preventSetTimeout(source, ar
     console.log(e);
   }
 },
+"forceWindowClose":function forceWindowClose(source, args) {
+  var flag = "done";
+  var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
+  if (source.uniqueId) {
+    if (Window.prototype.toString[uniqueIdentifier] === flag) {
+      return;
+    }
+  }
+  function forceWindowClose(source) {
+    var path = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "";
+    if (typeof window.close !== "function") {
+      var message = "window.close() is not a function so 'close-window' scriptlet is unavailable";
+      logMessage(source, message);
+      return;
+    }
+    var closeImmediately = function closeImmediately() {
+      try {
+        hit(source);
+        window.close();
+      } catch (e) {
+        logMessage(source, e);
+      }
+    };
+    var closeByExtension = function closeByExtension() {
+      var extCall = function extCall() {
+        dispatchEvent(new Event("adguard:scriptlet-close-window"));
+      };
+      window.addEventListener("adguard:subscribed-to-close-window", extCall, {
+        once: true
+      });
+      setTimeout((function() {
+        window.removeEventListener("adguard:subscribed-to-close-window", extCall, {
+          once: true
+        });
+      }), 5e3);
+    };
+    var shouldClose = function shouldClose() {
+      if (path === "") {
+        return true;
+      }
+      var pathRegexp = toRegExp(path);
+      var currentPath = `${window.location.pathname}${window.location.search}`;
+      return pathRegexp.test(currentPath);
+    };
+    if (shouldClose()) {
+      closeImmediately();
+      if (navigator.userAgent.includes("Chrome")) {
+        closeByExtension();
+      }
+    }
+  }
+  function hit(e) {
+    if (e.verbose) {
+      try {
+        var n = console.trace.bind(console), i = "[AdGuard] ";
+        "corelibs" === e.engine ? i += e.ruleText : (e.domainName && (i += `${e.domainName}`), 
+        e.args ? i += `#%#//scriptlet('${e.name}', '${e.args.join("', '")}')` : i += `#%#//scriptlet('${e.name}')`), 
+        n && n(i);
+      } catch (e) {}
+      "function" == typeof window.__debug && window.__debug(e);
+    }
+  }
+  function toRegExp(e) {
+    var r = e || "", t = "/";
+    if ("" === r) return new RegExp(".?");
+    var n, i, s = r.lastIndexOf(t), a = r.substring(s + 1), g = r.substring(0, s + 1), u = (i = a, 
+    (n = g).startsWith(t) && n.endsWith(t) && !n.endsWith("\\/") && function(e) {
+      if (!e) return false;
+      try {
+        return new RegExp("", e), !0;
+      } catch (e) {
+        return false;
+      }
+    }(i) ? i : "");
+    if (r.startsWith(t) && r.endsWith(t) || u) return new RegExp((u ? g : r).slice(1, -1), u);
+    var c = r.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(c);
+  }
+  function logMessage(e, o) {
+    var r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2], a = !(arguments.length > 3 && void 0 !== arguments[3]) || arguments[3], {name: n, verbose: g} = e;
+    if (r || g) {
+      var i = console.log;
+      a ? i(`${n}: ${o}`) : Array.isArray(o) ? i(`${n}:`, ...o) : i(`${n}:`, o);
+    }
+  }
+  var updatedArgs = args ? [].concat(source).concat(args) : [ source ];
+  try {
+    forceWindowClose.apply(this, updatedArgs);
+    if (source.uniqueId) {
+      Object.defineProperty(Window.prototype.toString, uniqueIdentifier, {
+        value: flag,
+        enumerable: false,
+        writable: false,
+        configurable: false
+      });
+    }
+  } catch (e) {
+    console.log(e);
+  }
+},
 "setAttr":function setAttr(source, args) {
   var flag = "done";
   var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
@@ -13595,106 +15326,6 @@ const implementations={"preventSetTimeout":function preventSetTimeout(source, ar
   var updatedArgs = args ? [].concat(source).concat(args) : [ source ];
   try {
     setAttr.apply(this, updatedArgs);
-    if (source.uniqueId) {
-      Object.defineProperty(Window.prototype.toString, uniqueIdentifier, {
-        value: flag,
-        enumerable: false,
-        writable: false,
-        configurable: false
-      });
-    }
-  } catch (e) {
-    console.log(e);
-  }
-},
-"forceWindowClose":function forceWindowClose(source, args) {
-  var flag = "done";
-  var uniqueIdentifier = source.uniqueId + source.name + "_" + (Array.isArray(args) ? args.join("_") : "");
-  if (source.uniqueId) {
-    if (Window.prototype.toString[uniqueIdentifier] === flag) {
-      return;
-    }
-  }
-  function forceWindowClose(source) {
-    var path = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "";
-    if (typeof window.close !== "function") {
-      var message = "window.close() is not a function so 'close-window' scriptlet is unavailable";
-      logMessage(source, message);
-      return;
-    }
-    var closeImmediately = function closeImmediately() {
-      try {
-        hit(source);
-        window.close();
-      } catch (e) {
-        logMessage(source, e);
-      }
-    };
-    var closeByExtension = function closeByExtension() {
-      var extCall = function extCall() {
-        dispatchEvent(new Event("adguard:scriptlet-close-window"));
-      };
-      window.addEventListener("adguard:subscribed-to-close-window", extCall, {
-        once: true
-      });
-      setTimeout((function() {
-        window.removeEventListener("adguard:subscribed-to-close-window", extCall, {
-          once: true
-        });
-      }), 5e3);
-    };
-    var shouldClose = function shouldClose() {
-      if (path === "") {
-        return true;
-      }
-      var pathRegexp = toRegExp(path);
-      var currentPath = `${window.location.pathname}${window.location.search}`;
-      return pathRegexp.test(currentPath);
-    };
-    if (shouldClose()) {
-      closeImmediately();
-      if (navigator.userAgent.includes("Chrome")) {
-        closeByExtension();
-      }
-    }
-  }
-  function hit(e) {
-    if (e.verbose) {
-      try {
-        var n = console.trace.bind(console), i = "[AdGuard] ";
-        "corelibs" === e.engine ? i += e.ruleText : (e.domainName && (i += `${e.domainName}`), 
-        e.args ? i += `#%#//scriptlet('${e.name}', '${e.args.join("', '")}')` : i += `#%#//scriptlet('${e.name}')`), 
-        n && n(i);
-      } catch (e) {}
-      "function" == typeof window.__debug && window.__debug(e);
-    }
-  }
-  function toRegExp(e) {
-    var r = e || "", t = "/";
-    if ("" === r) return new RegExp(".?");
-    var n, i, s = r.lastIndexOf(t), a = r.substring(s + 1), g = r.substring(0, s + 1), u = (i = a, 
-    (n = g).startsWith(t) && n.endsWith(t) && !n.endsWith("\\/") && function(e) {
-      if (!e) return false;
-      try {
-        return new RegExp("", e), !0;
-      } catch (e) {
-        return false;
-      }
-    }(i) ? i : "");
-    if (r.startsWith(t) && r.endsWith(t) || u) return new RegExp((u ? g : r).slice(1, -1), u);
-    var c = r.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp(c);
-  }
-  function logMessage(e, o) {
-    var r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2], a = !(arguments.length > 3 && void 0 !== arguments[3]) || arguments[3], {name: n, verbose: g} = e;
-    if (r || g) {
-      var i = console.log;
-      a ? i(`${n}: ${o}`) : Array.isArray(o) ? i(`${n}:`, ...o) : i(`${n}:`, o);
-    }
-  }
-  var updatedArgs = args ? [].concat(source).concat(args) : [ source ];
-  try {
-    forceWindowClose.apply(this, updatedArgs);
     if (source.uniqueId) {
       Object.defineProperty(Window.prototype.toString, uniqueIdentifier, {
         value: flag,
@@ -13987,7 +15618,660 @@ const implementations={"preventSetTimeout":function preventSetTimeout(source, ar
   } catch (e) {
     console.log(e);
   }
-}};
+},
+...Object.fromEntries(Object.entries((function setup(JSONPath){
+  const hooked=new Set(),rules={parse:[],fetch:[],xhr:[]};
+  const parse=JSON.parse,stringify=JSON.stringify;
+  const pattern=text=>{
+    const expect=!text.startsWith('!');if(!expect)text=text.slice(1);
+    const regex=/^\/(.+)\/([gimsu]*)$/.exec(text);if(!regex)return value=>value.includes(text)===expect;
+    const compiled=new RegExp(regex[1],regex[2].replace('g',''));return value=>compiled.test(value)===expect;
+  };
+  // Every step is optional: a page must get its original data whenever something is off.
+  const edit=(list,value)=>{let result,changed=false;for(const rule of list){try{const after=rule.path.apply(changed?result:value);if(after!==undefined){result=after;changed=true;}}catch{}}return changed?{value:result}:null;};
+  const editLines=(list,text)=>{
+    let changed=false;
+    const lines=text.split('\n').map(line=>{let value;try{value=parse(line);}catch{return line;}if(typeof value!=='object' || value===null)return line;const after=edit(list,value);if(!after)return line;changed=true;return stringify(after.value);});
+    return changed?lines.join('\n'):text;
+  };
+  const hooks={
+    parse(){
+      JSON.parse=new Proxy(parse,{apply(target,self,args){
+        const value=Reflect.apply(target,self,args);if(typeof value!=='object' || value===null)return value;
+        const text=args[0],list=rules.parse.filter(rule=>!rule.test || typeof text!=='string' || rule.test(text));
+        const after=list.length?edit(list,value):null;return after?after.value:value;
+      }});
+    },
+    fetch(){
+      window.fetch=new Proxy(window.fetch,{apply(target,self,args){
+        const promise=Reflect.apply(target,self,args);let list=[];
+        try{const url=args[0] instanceof Request?args[0].url:String(args[0]);list=rules.fetch.filter(rule=>rule.test(url));}catch{}
+        if(!list.length)return promise;
+        return promise.then(async before=>{
+          try{
+            const value=await before.clone().json();if(typeof value!=='object' || value===null)return before;
+            const edited=edit(list,value);if(!edited)return before;
+            const after=new Response(stringify(edited.value),{status:before.status,statusText:before.statusText,headers:before.headers});
+            for(const key of ['ok','redirected','type','url'])Object.defineProperty(after,key,{value:before[key]});
+            return after;
+          }catch{return before;}
+        });
+      }});
+    },
+    xhr(){
+      const requests=new WeakMap();
+      window.XMLHttpRequest=class extends window.XMLHttpRequest{
+        open(method,url,...rest){
+          let list=[];try{const address=String(url);list=rules.xhr.filter(rule=>rule.test(address));}catch{}
+          if(list.length)requests.set(this,{list});else requests.delete(this);
+          return super.open(method,url,...rest);
+        }
+        get response(){
+          const original=super.response,request=requests.get(this);
+          if(!request || original===null || original===undefined || original==='')return original;
+          // Text grows while it downloads; an edited copy is kept until it does.
+          if(request.original===original)return request.edited;
+          let edited=original;
+          try{
+            const whole=request.list.filter(rule=>!rule.lines),lines=request.list.filter(rule=>rule.lines);
+            if(typeof original==='string'){
+              if(whole.length && this.readyState===4){const after=edit(whole,parse(original));if(after)edited=stringify(after.value);}
+              if(lines.length)edited=editLines(lines,edited);
+            }else if(whole.length && this.responseType==='json')edited=edit(whole,original)?.value ?? original;
+          }catch{}
+          request.original=original;request.edited=edited;return edited;
+        }
+        get responseText(){const text=super.responseText,edited=requests.has(this)?this.response:text;return typeof edited==='string'?edited:text;}
+      };
+    }
+  };
+  return {
+    // args: where ('parse', 'fetch', 'xhr' or 'xhr-lines'), JSON path, pattern for the text or address
+    clearviewJsonEdit(source,args){
+      const [where,query,match]=args,kind=where==='xhr-lines'?'xhr':where;
+      const path=JSONPath.create(query);if(!path.valid || !rules[kind])return;
+      rules[kind].push({path,lines:where==='xhr-lines',test:match?pattern(match):kind==='parse'?null:()=>true});
+      if(!hooked.has(kind)){hooked.add(kind);hooks[kind]();}
+    },
+    // args: path of an insertion method, properties ('' hands out the page's own window)
+    clearviewFrameGuard(source,args){
+      const [method,properties='']=args,names=method.split('.'),last=names.pop();let owner=window;for(const name of names)owner=owner?.[name];
+      if(typeof owner?.[last]!=='function')return;
+      const inside='iframe,frame,object',find=Element.prototype.querySelectorAll,findInFragment=DocumentFragment.prototype.querySelectorAll;
+      owner[last]=new Proxy(owner[last],{apply(target,self,values){
+        const frames=new Set();
+        for(const value of values){
+          if(value instanceof HTMLElement){if(value.matches(inside))frames.add(value);for(const frame of find.call(value,inside))frames.add(frame);}
+          else if(value instanceof DocumentFragment)for(const frame of findInFragment.call(value,inside))frames.add(frame);
+        }
+        const result=Reflect.apply(target,self,values);
+        for(const frame of frames){
+          try{
+            const view=frame.contentWindow;if(!view || (view.location.href!=='about:blank' && view.location.href!==location.href))continue;
+            if(!properties){Object.defineProperty(frame,'contentWindow',{configurable:true,get(){try{void view.location.href;}catch{return view;}return window;}});continue;}
+            for(const property of properties.split(/\s+/)){const chain=property.split('.'),name=chain.pop();let from=window,to=view;for(const step of chain){from=from[step];to=to[step];}to[name]=from[name];}
+          }catch{} // A cross-origin frame has nothing to borrow.
+        }
+        return result;
+      }});
+    }
+  };
+})((()=>{class JSONPath {
+    static create(query) {
+        const jsonp = new JSONPath();
+        jsonp.compile(query);
+        return jsonp;
+    }
+    static toJSON(obj, stringifier, ...args) {
+        return (stringifier || JSON.stringify)(obj, ...args)
+            .replace(/\//g, '\\/');
+    }
+    static keys = Object.keys;
+    static entries = Object.entries;
+    static hasOwn = Object.hasOwn;
+    static Regex = RegExp;
+    get value() {
+        return this.#compiled && this.#compiled.rval;
+    }
+    set value(v) {
+        if ( this.#compiled === undefined ) { return; }
+        this.#compiled.rval = v;
+    }
+    get valid() {
+        return this.#compiled !== undefined;
+    }
+    compile(query) {
+        this.#compiled = undefined;
+        this.v2 = query.startsWith('v2:');
+        if ( this.v2 ) { query = query.slice(3); }
+        const r = this.#compile(query, 0);
+        if ( r === undefined ) { return; }
+        if ( r.i !== query.length ) {
+            let val;
+            if ( query.startsWith('=', r.i) ) {
+                const match = this.#reRval.exec(query.slice(r.i));
+                if ( match ) {
+                    r.modify = match[1];
+                    val = match[2];
+                } else {
+                    val = query.slice(r.i+1);
+                }
+            } else if ( query.startsWith('+=', r.i) ) {
+                r.modify = '+';
+                val = query.slice(r.i+2);
+            }
+            try { r.rval = JSON.parse(val); }
+            catch { return; }
+        }
+        r.v2 = this.v2;
+        this.#compiled = r;
+    }
+    evaluate(root) {
+        if ( this.valid === false ) { return []; }
+        this.#root = { '$': root };
+        const paths = this.#evaluate(this.#compiled.steps, []);
+        this.#root = null;
+        return paths;
+    }
+    apply(root) {
+        if ( this.valid === false ) { return; }
+        const { rval } = this.#compiled;
+        this.#root = { '$': root };
+        const paths = this.#evaluate(this.#compiled.steps, []);
+        let i = paths.length
+        if ( i === 0 ) { this.#root = null; return; }
+        while ( i-- ) {
+            const { obj, key } = this.#resolvePath(paths[i]);
+            if ( obj === undefined ) { continue; }
+            if ( rval !== undefined ) {
+                this.#modifyVal(obj, key);
+            } else if ( Array.isArray(obj) && typeof key === 'number' ) {
+                obj.splice(key, 1);
+            } else {
+                delete obj[key];
+            }
+        }
+        const result = this.#root['$'] ?? null;
+        this.#root = null;
+        return result;
+    }
+    dump() {
+        return JSON.stringify(this.#compiled);
+    }
+    toJSON(obj, ...args) {
+        return JSONPath.toJSON(obj, null, ...args)
+    }
+    get [Symbol.toStringTag]() {
+        return 'JSONPath';
+    }
+    #UNDEFINED = 0;
+    #ROOT = 1;
+    #CURRENT = 2;
+    #CHILDREN = 3;
+    #DESCENDANTS = 4;
+    #QUANTIFIER = 5;
+    #reUnquotedIdentifier = /^[A-Za-z_][\w]*|^\*/;
+    #reExpr = /^\s*([!=^$*]=|[<>]=?)\s*(.+?)\]/;
+    #reIndice = /^-?\d+/;
+    #reRval = /^=([a-z]+)\((.+)\)$/;
+    #reQuantifier = /^\{(\d+|\d+,\d+|\d+,|,\d+)\};\$/;
+    #root;
+    #compiled;
+    #compile(query, i) {
+        if ( query.length === 0 ) { return; }
+        const steps = [];
+        let c = query.charCodeAt(i);
+        if ( c === 0x24 /* $ */ ) {
+            steps.push({ mv: this.#ROOT });
+            i += 1;
+        } else if ( c === 0x40 /* @ */ ) {
+            steps.push({ mv: this.#CURRENT });
+            i += 1;
+        } else {
+            steps.push({ mv: i === 0 ? this.#ROOT : this.#CURRENT });
+        }
+        let mv = this.#UNDEFINED;
+        for (;;) {
+            if ( i === query.length ) { break; }
+            c = query.charCodeAt(i);
+            if ( c === 0x20 /* whitespace */ ) {
+                i += 1;
+                continue;
+            }
+            // Dot accessor syntax
+            if ( c === 0x2E /* . */ ) {
+                if ( mv !== this.#UNDEFINED ) { return; }
+                if ( query.startsWith('..', i) ) {
+                    mv = this.#DESCENDANTS;
+                    i += 2;
+                } else {
+                    mv = this.#CHILDREN;
+                    i += 1;
+                }
+                continue;
+            }
+            if ( c === 0x3B /* ; */ ) {
+                if ( query.startsWith(';$', i) === false ) { return; }
+                steps.push(
+                    { mv: this.#QUANTIFIER, min: 1, max: 1e6 },
+                    { mv: this.#ROOT }
+                );
+                i += 2;
+                mv = this.#UNDEFINED;
+                continue;
+            }
+            if ( c === 0x7B /* { */ ) {
+                const match = this.#reQuantifier.exec(query.slice(i));
+                if ( match === null ) { return; }
+                const comma = match[1].indexOf(',');
+                let min, max;
+                if ( comma === -1 ) {
+                    min = max = parseInt(match[1]);
+                } else {
+                    min = parseInt(match[1].slice(0, comma)) || 0;
+                    max = parseInt(match[1].slice(comma+1)) || 1e6;
+                }
+                steps.push(
+                    { mv: this.#QUANTIFIER, min, max },
+                    { mv: this.#ROOT }
+                );
+                i += match[0].length;
+                mv = this.#UNDEFINED;
+                continue;
+            }
+            if ( c !== 0x5B /* [ */ ) {
+                if ( mv === this.#UNDEFINED ) {
+                    const step = steps.at(-1);
+                    if ( step === undefined ) { return; }
+                    const j = this.#compileExpr(query, step, i);
+                    if ( j ) { i = j; }
+                    break;
+                }
+                const r = this.#consumeUnquotedIdentifier(query, i);
+                if  ( r === undefined ) { return; }
+                steps.push({ mv, k: r.s });
+                i = r.i;
+                mv = this.#UNDEFINED;
+                continue;
+            }
+            // Bracket accessor syntax
+            if ( mv === this.#CHILDREN ) { return; }
+            if ( query.startsWith('[?', i) ) {
+                const not = query.charCodeAt(i+2) === 0x21 /* ! */ ? 1 : 0;
+                const j = i + 2 + not;
+                const r = this.#compile(query, j);
+                if ( r === undefined ) { return; }
+                if ( query.startsWith(']', r.i) === false ) { return; }
+                if ( not ) { r.steps.at(-1).not = true; }
+                steps.push({ mv: mv || this.#CHILDREN, steps: r.steps });
+                i = r.i + 1;
+                mv = this.#UNDEFINED;
+                continue;
+            }
+            if ( query.startsWith('[*]', i) ) {
+                mv ||= this.#CHILDREN;
+                steps.push({ mv, k: '*' });
+                i += 3;
+                mv = this.#UNDEFINED;
+                continue;
+            }
+            const r = this.#consumeIdentifier(query, i+1);
+            if ( r === undefined ) { return; }
+            mv ||= this.#CHILDREN;
+            steps.push({ mv, k: r.s });
+            i = r.i + 1;
+            mv = this.#UNDEFINED;
+        }
+        if ( steps.length === 0 ) { return; }
+        if ( mv !== this.#UNDEFINED ) { return; }
+        return { steps, i };
+    }
+    #evaluate(steps, pathin) {
+        let resultset = [];
+        if ( Array.isArray(steps) === false ) { return resultset; }
+        for ( const step of steps ) {
+            switch ( step.mv ) {
+            case this.#ROOT:
+                resultset = [ [ '$' ] ];
+                break;
+            case this.#CURRENT:
+                if ( step.op ) {
+                    const { obj, key } = this.#resolvePath(pathin);
+                    if ( obj === undefined ) { return []; }
+                    const outcome = this.#evaluateExpr(step, obj, key);
+                    if ( outcome !== true ) { break; }
+                }
+                resultset = [ pathin ];
+                break;
+            case this.#CHILDREN:
+            case this.#DESCENDANTS: {
+                if ( resultset.length === 0 ) { break; }
+                resultset = this.#getMatches(resultset, step);
+                break;
+            }
+            case this.#QUANTIFIER: {
+                const { length } = resultset;
+                if ( length < step.min || length > step.max ) { return []; }
+                resultset = [];
+                break;
+            }
+            default:
+                break;
+            }
+        }
+        return resultset;
+    }
+    #getMatches(listin, step) {
+        const listout = [];
+        for ( const pathin of listin ) {
+            const { value: owner } = this.#resolvePath(pathin);
+            if ( owner === undefined ) { continue; }
+            if ( step.steps ) {
+                this.#getMatchesFromExpr(pathin, step, owner, listout);
+                continue;
+            }
+            const iter = this.#expandKey(owner, step.k);
+            if ( iter ) {
+                for ( const k of iter ) {
+                    const outcome = this.#evaluateExpr(step, owner, k);
+                    if ( outcome !== true ) { continue; }
+                    listout.push([ ...pathin, k ]);
+                }
+            }
+            if ( step.mv !== this.#DESCENDANTS ) { continue; }
+            for ( const { obj, key, path } of this.#getDescendants(owner, true) ) {
+                const iter = this.#expandKey(obj[key], step.k);
+                if ( iter === undefined ) { continue; }
+                for ( const k of iter ) {
+                    const outcome = this.#evaluateExpr(step, obj[key], k);
+                    if ( outcome !== true ) { continue; }
+                    listout.push([ ...pathin, ...path, k ]);
+                }
+            }
+        }
+        return listout;
+    }
+    #expandKey(owner, k) {
+        if ( typeof owner !== 'object' || owner === null ) { return; }
+        if ( Array.isArray(k) ) {
+            const out = [];
+            for ( const a of k ) {
+                const iter = this.#expandKey(owner, a);
+                if ( iter === undefined ) { continue; }
+                out.push(...iter);
+            }
+            return out;
+        }
+        if ( typeof k === 'number' ) {
+            if ( Array.isArray(owner) === false ) { return; }
+            return [ k >= 0 ? k : owner.length + k ];
+        }
+        if ( k === '*' ) {
+            if ( Array.isArray(owner) ) { return owner.keys(); }
+            return JSONPath.keys(owner);
+        }
+        if ( k instanceof JSONPath.Regex ) {
+            const out = [];
+            for ( const key of JSONPath.keys(owner) ) {
+                if ( k.test(key) === false ) { continue; }
+                out.push(key);
+            }
+            return out;
+        }
+        return [ k ];
+    }
+    #getMatchesFromExpr(pathin, step, owner, out) {
+        const recursive = step.mv === this.#DESCENDANTS;
+        const v2 = this.#compiled.v2 || recursive || Array.isArray(owner);
+        for ( const { path } of this.#getDescendants(owner, recursive) ) {
+            const q = v2 ? [ ...pathin, ...path ] : pathin;
+            const r = this.#evaluate(step.steps, q);
+            if ( Boolean(r?.length) === false ) { continue; }
+            out.push(q);
+            if ( v2 === false ) { break; }
+        }
+    }
+    #getDescendants(v, recursive) {
+        const iterator = {
+            next() {
+                const n = this.stack.length;
+                if ( n === 0 ) {
+                    this.value = undefined;
+                    this.done = true;
+                    return this;
+                }
+                const details = this.stack[n-1];
+                const entry = details.keys.next();
+                if ( entry.done ) {
+                    this.stack.pop();
+                    this.path.pop();
+                    return this.next();
+                }
+                this.path[n-1] = entry.value;
+                this.value = {
+                    obj: details.obj,
+                    key: entry.value,
+                    path: this.path.slice(),
+                };
+                const v = this.value.obj[this.value.key];
+                if ( recursive && typeof v === 'object' && v !== null && this.seen.has(v) === false ) {
+                    if ( Array.isArray(v) ) {
+                        this.stack.push({ obj: v, keys: v.keys() });
+                    } else {
+                        this.stack.push({ obj: v, keys: JSONPath.keys(v).values() });
+                    }
+                    this.seen.add(v);
+                }
+                return this;
+            },
+            path: [],
+            value: undefined,
+            done: false,
+            stack: [],
+            seen: new WeakSet(),
+            [Symbol.iterator]() { return this; },
+        };
+        if ( Array.isArray(v) ) {
+            iterator.stack.push({ obj: v, keys: v.keys() });
+        } else if ( typeof v === 'object' && v !== null ) {
+            iterator.stack.push({ obj: v, keys: JSONPath.keys(v).values() });
+        }
+        return iterator;
+    }
+    #consumeIdentifier(query, i) {
+        const keys = [];
+        let needIdentifier = true;
+        while ( i < query.length ) {
+            const c0 = query.charCodeAt(i);
+            if ( c0 === 0x5D /* ] */ ) { break; }
+            if ( c0 === 0x20 /* SPACE */ ) {
+                i += 1;
+                continue;
+            }
+            if ( c0 === 0x2C /* , */ ) {
+                if ( needIdentifier ) { return; }
+                i += 1;
+                needIdentifier = true;
+                continue;
+            }
+            if ( c0 === 0x22 /* " */ || c0 === 0x27 /* ' */ ) {
+                const r = this.#untilChar(query, c0, i+1);
+                if ( r === undefined ) { return; }
+                keys.push(r.s);
+                i = r.i;
+                needIdentifier = false;
+                continue;
+            }
+            if ( c0 === 0x2D /* - */ || c0 >= 0x30 && c0 <= 0x39 ) {
+                const match = this.#reIndice.exec(query.slice(i));
+                if ( match === null ) { return; }
+                const indice = parseInt(query.slice(i), 10);
+                keys.push(indice);
+                i += match[0].length;
+                needIdentifier = false;
+                continue;
+            }
+            if ( this.v2 ) { return; }
+            const r = this.#consumeUnquotedIdentifier(query, i);
+            if ( r === undefined ) { return; }
+            keys.push(r.s);
+            i = r.i;
+        }
+        if ( needIdentifier ) { return; }
+        return { s: keys.length === 1 ? keys[0] : keys, i };
+    }
+    #consumeUnquotedIdentifier(query, i) {
+        if ( query.charCodeAt(i) === 0x2F /* / */ ) {
+            const r = this.#untilChar(query, 0x2F, i+1);
+            if ( r === undefined ) { return; }
+            let re;
+            try { re = new JSONPath.Regex(r.s); } catch { return; }
+            return { s: re, i: r.i };
+        }
+        const match = this.#reUnquotedIdentifier.exec(query.slice(i));
+        if ( match === null ) { return; }
+        return { s: match[0], i: i + match[0].length };
+    }
+    #untilChar(query, targetCharCode, i) {
+        const len = query.length;
+        const parts = [];
+        let beg = i, end = i;
+        for (;;) {
+            if ( end === len ) { return; }
+            const c = query.charCodeAt(end);
+            if ( c === targetCharCode ) {
+                parts.push(query.slice(beg, end));
+                end += 1;
+                break;
+            }
+            if ( c === 0x5C /* \ */ && (end+1) < len ) {
+                const d = query.charCodeAt(end+1);
+                if ( d === targetCharCode ) {
+                    parts.push(query.slice(beg, end));
+                    end += 1;
+                    beg = end;
+                }
+            }
+            end += 1;
+        }
+        return { s: parts.join(''), i: end };
+    }
+    #compileExpr(query, step, i) {
+        if ( query.startsWith('=/', i) ) {
+            const r = this.#untilChar(query, 0x2F /* / */, i+2);
+            if ( r === undefined ) { return i; }
+            const match = /^[i]/.exec(query.slice(r.i));
+            try {
+                step.rval = new JSONPath.Regex(r.s, match && match[0] || undefined);
+            } catch { return; }
+            step.op = 're';
+            if ( match ) { r.i += match[0].length; }
+            return r.i;
+        }
+        const match = this.#reExpr.exec(query.slice(i));
+        if ( match === null ) { return; }
+        const op = match[1], rval = match[2];
+        if ( rval.charCodeAt(0) === 0x27 /* ' */ ) {
+            const r = this.#untilChar(rval, 0x27, 1);
+            if ( r === undefined ) { return; }
+            step.rval = r.s;
+            step.op = op;
+        } else {
+            try {
+                step.rval = JSON.parse(rval);
+                step.op = op;
+            } catch { return; }
+        }
+        return i + match[0].length - 1;
+    }
+    #resolvePath(path) {
+        if ( path.length === 0 ) { return { value: this.#root }; }
+        const key = path.at(-1);
+        let obj = this.#root
+        for ( let i = 0, n = path.length-1; i < n; i++ ) {
+            obj = obj[path[i]];
+            if ( obj instanceof Object === false ) { return {}; }
+        }
+        return { obj, key, value: obj[key] };
+    }
+    #evaluateExpr(step, owner, k) {
+        if ( owner === undefined || owner === null ) { return; }
+        const hasOwn = owner[k] !== undefined || JSONPath.hasOwn(owner, k);
+        if ( step.op !== undefined && hasOwn === false ) { return; }
+        const target = step.not !== true;
+        const v = owner[k];
+        switch ( step.op ) {
+        case '==': return (v === step.rval) === target;
+        case '!=': return (v !== step.rval) === target;
+        case  '<': return (v < step.rval) === target;
+        case '<=': return (v <= step.rval) === target;
+        case  '>': return (v > step.rval) === target;
+        case '>=': return (v >= step.rval) === target;
+        case '^=': return `${v}`.startsWith(step.rval) === target;
+        case '$=': return `${v}`.endsWith(step.rval) === target;
+        case '*=': return `${v}`.includes(step.rval) === target;
+        case 're': return step.rval.test(`${v}`);
+        default: break;
+        }
+        return hasOwn === target;
+    }
+    #modifyVal(obj, key) {
+        let { modify, rval } = this.#compiled;
+        if ( typeof rval === 'string' ) {
+            rval = rval.replace('${now}', `${Date.now()}`);
+        }
+        switch ( modify ) {
+        case undefined:
+            obj[key] = rval;
+            break;
+        case '+': {
+            if ( rval instanceof Object === false ) { return; }
+            const lval = obj[key];
+            if ( lval instanceof Object === false ) { return; }
+            if ( Array.isArray(lval) ) {
+                if ( Array.isArray(rval) ) {
+                    lval.push(...rval); break;
+                }
+                lval.push(rval); break;
+            }
+            for ( const [ k, v ] of JSONPath.entries(rval) ) {
+                lval[k] = v;
+            }
+            break;
+        }
+        case 'call': {
+            const entries = rval.slice();
+            if ( entries.length < 2 ) { break; }
+            entries.forEach((a, i, aa) => {
+                if ( a === '${obj}' ) { aa[i] = obj; }
+                else if ( a === '${key}' ) { aa[i] = key; }
+                else if ( a === '${val}' ) { aa[i] = obj[key]; }
+            });
+            const instance = entries[0] ?? self;
+            instance[entries[1]](...entries.slice(2));
+            break;
+        }
+        case 'repl': {
+            const lval = obj[key];
+            if ( typeof lval !== 'string' ) { return; }
+            if ( this.#compiled.re === undefined ) {
+                this.#compiled.re = null;
+                try {
+                    this.#compiled.re = rval.regex !== undefined
+                        ? new JSONPath.Regex(rval.regex, rval.flags)
+                        : new JSONPath.Regex(rval.pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+                } catch { }
+            }
+            if ( this.#compiled.re === null ) { return; }
+            obj[key] = lval.replace(this.#compiled.re, rval.replacement);
+            break;
+        }
+        default:
+            break;
+        }
+    }
+}
+return JSONPath;})())).map(([name,run])=>[name,(source,args)=>{const id=source.uniqueId+name+JSON.stringify(args),seen=Window.prototype.toString;if(seen[id])return;Object.defineProperty(seen,id,{value:true});run(source,args);}]))};
 Object.defineProperty(globalThis,'__clearviewFixes',{configurable:true,value(keys,records){
 const host=location.hostname.toLowerCase().replace(/\.$/,'');
 const suffix=globalThis.AdShieldDomainUtils.getPublicSuffix(host,{allowPrivateDomains:false}) || '';

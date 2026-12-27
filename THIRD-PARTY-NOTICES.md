@@ -16,9 +16,9 @@ Modifications: merge the pre-existing core domains, deduplicate, sort, and compi
 
 Maintainer/project: HaGeZi, https://github.com/hagezi/dns-blocklists. Original source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/ultimate-onlydomains.txt.
 
-Snapshot version: 2026.1005.0851.46; 243,184 entries. Original text, header and provenance are preserved in `data/ultimate-domains.txt`, SHA-256 ca297c2b23e9aafefd9c2ca8bb8d0c946ce4d11a59eaac214c9574088d43f2a2. GPL version 3 text is supplied in `LICENSE`; upstream component licensing: https://github.com/hagezi/dns-blocklists/blob/main/sources.md.
+Snapshot version: 2026.1226.2309.03; 302,147 entries. Original text, header and provenance are preserved in `data/ultimate-domains.txt`, SHA-256 b526f5d523de3bb8834e1a9a61ea325931d255bafe09bcca00a1fd3306dc5bcd. GPL version 3 text is supplied in `LICENSE`; upstream component licensing: https://github.com/hagezi/dns-blocklists/blob/main/sources.md.
 
-Modifications: `tools/build-enhanced.mjs` validates the declared count and domains and compiles groups of up to 250 domains to 973 native Chrome rules, restricted to third-party requests. This is extension request filtering rather than an operating-system DNS setting. Individual site compatibility exemptions and a global control can disable this additional filtering without removing the basic lists.
+Modifications: `tools/build-enhanced.mjs` validates the declared count and domains and compiles groups of up to 250 domains to 1,209 native Chrome rules, restricted to third-party requests. This is extension request filtering rather than an operating-system DNS setting. Individual site compatibility exemptions and a global control can disable this additional filtering without removing the basic lists.
 
 ## EasyList, EasyPrivacy and EasyList China
 
@@ -26,15 +26,15 @@ Projects: EasyList contributors, https://easylist.to/ and https://github.com/eas
 
 Sources and versions:
 
-- EasyList: https://easylist.to/easylist/easylist.txt — 202610060000.
-- EasyPrivacy: https://easylist.to/easylist/easyprivacy.txt — 202610052346.
-- EasyList China: https://easylist-downloads.adblockplus.org/easylistchina.txt — 202610052352.
+- EasyList: https://easylist.to/easylist/easylist.txt — 202612270201.
+- EasyPrivacy: https://easylist.to/easylist/easyprivacy.txt — 202612270211.
+- EasyList China: https://easylist-downloads.adblockplus.org/easylistchina.txt — 2.1.72.7.
 
 Upstream license page: https://easylist.to/pages/licence.html. These sources offer GPL-3.0-or-later or CC BY-SA 3.0; this distribution uses the GPL-3.0-or-later option, with GPL text in `LICENSE`. Original sources and notices are preserved in `data/filters/`.
 
 ## Fanboy's Annoyance List
 
-Author/project: Fanboy and EasyList contributors. Homepage: https://easylist.to/; source: https://easylist-downloads.adblockplus.org/fanboy-annoyance.txt; version 202610052352.
+Author/project: Fanboy and EasyList contributors. Homepage: https://easylist.to/; source: https://easylist-downloads.adblockplus.org/fanboy-annoyance.txt; version 202612270211.
 
 The bundled source header specifies Creative Commons Attribution 3.0 Unported: https://creativecommons.org/licenses/by/3.0/. The legal code is reproduced in `data/filters/CC-BY-3.0.txt`, downloaded from https://creativecommons.org/licenses/by/3.0/legalcode.txt. Source and attribution notices remain in `data/filters/annoyances.txt`; the transformed rules and cosmetic data derived from it are provided under the same CC BY 3.0 terms.
 
@@ -58,6 +58,10 @@ Author/project: uBlock Origin contributors, https://github.com/uBlockOrigin/uAss
 Original parent and include texts are preserved as `data/filters/fixes.txt` and `data/filters/fixes-*.txt`. The combined source SHA-256 is recorded in `data/advanced-meta.json`; the build selects Chromium desktop / MV3-compatible branches, disables HTML and IP-address capabilities, and recursively expands available includes. Not all uBO rules are supported.
 
 Derived network, standard cosmetic and scriptlet records are compiled by `tools/build-web-filters.mjs` and `tools/build-advanced.mjs`. Scriptlets are converted with AdGuard's AST parser/converter, matched to packaged functions, and scoped by included/excluded hosts and recognized public-suffix entities. Unknown or lossy conversions are omitted. Selected three-argument XHR/fetch response aliases map to matching packaged implementations. `:remove()` cosmetic rules are made reversible by hiding. Metadata reports omissions.
+
+## uBlock Origin JSONPath (5.7.0)
+
+Raymond Hill, https://github.com/gorhill/uBlock, GPL-3.0-or-later. The JSONPath class is copied to `tools/vendor/ubo-jsonpath.mjs` with its original header and emitted into `fixes/lib.js` by `tools/build-advanced.mjs`. The page functions around it (`tools/page-scriptlets.mjs`) are original code, GPL-3.0-or-later.
 
 ## Runtime AdGuard Scriptlets and redirect resources (4.0)
 

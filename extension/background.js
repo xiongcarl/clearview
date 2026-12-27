@@ -124,7 +124,7 @@ chrome.webNavigation.onCommitted.addListener(event=>{
   if(event.frameId!==0 || event.tabId<0 || event.documentLifecycle==='prerender')return;
   statsTask(async()=>{const session=await statsSession();session.tabs[event.tabId]={host:A.hostname(event.url),since:Math.floor(event.timeStamp),count:0};await chrome.storage.session.set({statsSession:session});});
 });
-chrome.tabs.onRemoved.addListener(tabId=>openedTabs.delete(tabId));
+chrome.tabs.onRemoved.addListener(tabId=>{openedTabs.delete(tabId);for(const key of firstVisits.keys())if(key.startsWith(tabId+':'))firstVisits.delete(key);});
 chrome.tabs.onRemoved.addListener(tabId=>statsTask(async()=>{const session=await statsSession();if(session.tabs[tabId]){session.tabs[tabId].removed=true;await chrome.storage.session.set({statsSession:session});}}));
 // Hosts that need per-site treatment are learned as the user reaches them. Registering every
 // listed host up front would make the browser test ~25,000 patterns on each frame of each page.
@@ -147,8 +147,17 @@ const loadFixIndex=()=>fixIndex ||= fetch(chrome.runtime.getURL('data/engine/fix
 });
 const readHot=()=>hotCache ||= chrome.storage.local.get('hot').then(({hot})=>hot || {fixes:{},genericOff:{}});
 const trim=(record,size)=>{const keys=Object.keys(record);if(keys.length>size){const stamp=value=>Array.isArray(value)?value[1]:value;for(const key of keys.sort((a,b)=>stamp(record[a])-stamp(record[b])).slice(0,keys.length-size))delete record[key];}};
+// Domains the enabled lists switch generic hiding off for. The generic stylesheet leaves them out
+// from the start; only keys that need the visited address are learned.
+let offHosts={key:''};
+async function knownOffHosts(settings){
+  const key=JSON.stringify(settings.webFilters);
+  if(offHosts.key!==key){const {offHosts:lists={}}=await CosmeticEngine.meta();offHosts={key,set:new Set(Object.keys(lists).filter(id=>settings.webFilters[id]).flatMap(id=>lists[id]))};}
+  return offHosts.set;
+}
 async function registerScripts(settings,hot,ids){
-  const desired=A.scripts(settings,hot).filter(script=>!ids || ids.includes(script.id));
+  const known=Object.fromEntries([...await knownOffHosts(settings)].map(domain=>[`*://*.${domain}/*`,0]));
+  const desired=A.scripts(settings,{...hot,genericOff:{...known,...hot.genericOff}}).filter(script=>!ids || ids.includes(script.id));
   const old=await chrome.scripting.getRegisteredContentScripts(ids?{ids}:undefined);
   const obsolete=old.filter(x=>!desired.some(next=>next.id===x.id));
   if(obsolete.length)await chrome.scripting.unregisterContentScripts({ids:obsolete.map(x=>x.id)});
@@ -157,8 +166,9 @@ async function registerScripts(settings,hot,ids){
   if(missing.length)await chrome.scripting.registerContentScripts(missing);
 }
 // Sites where missing the fixes even once has a visible cost: YouTube answers a single failed ad
-// with its ad blocker warning. They are known from the start instead of learned on first visit.
-const KNOWN_HOSTS=['www.youtube.com','m.youtube.com','music.youtube.com','tv.youtube.com','www.youtube-nocookie.com','www.youtubekids.com','www.twitch.tv'];
+// with its ad blocker warning, and Facebook's first posts arrive inside the page itself. They are
+// known from the start instead of learned on first visit.
+const KNOWN_HOSTS=['www.youtube.com','m.youtube.com','music.youtube.com','tv.youtube.com','www.youtube-nocookie.com','www.youtubekids.com','www.twitch.tv','www.facebook.com','web.facebook.com'];
 async function seedHot(settings,hot){
   if(!settings.enabled)return;
   const fixes=settings.scriptlets && settings.webFilters.fixes;
@@ -176,7 +186,8 @@ async function learnHost(host,topFrame,settings){
   const index=fixes?await loadFixIndex():null;
   offSet ||= new Set(offKeys);
   const hits=fixes?keys.filter(key=>index.shard(key)!==undefined):[];
-  const offHit=topFrame && settings.hideAds && keys.some(key=>offSet.has(key)) && (await listCosmetics(host,settings)).genericOff;
+  const known=await knownOffHosts(settings);
+  const offHit=topFrame && settings.hideAds && keys.some(key=>offSet.has(key)) && !keys.some(key=>known.has(key)) && (await listCosmetics(host,settings)).genericOff;
   if(!hits.length && !offHit)return [];
   return enqueue(async()=>{
     const hot=await readHot();const now=Date.now();const changed=new Set(),fresh=new Set();
@@ -491,9 +502,11 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
   if(!extensionPage && sender.tab && A.hostname(sender.tab.url) && ['POPUP_INTENT','POPUP_RECORDER_READY'].includes(message?.type)){if(message.type==='POPUP_INTENT')popupRescue.record(message,sender);else popupRescue.markReady(sender);respond({ok:true});return false;}
   const pageRequest=['PAGE_POLICY','ADD_SELECTOR','PICKER_STRINGS','LOAD_PICKER'].includes(message?.type) && !!sender.tab && !!A.hostname(sender.frameId===0?sender.url:sender.tab.url) && (!['ADD_SELECTOR','LOAD_PICKER'].includes(message.type) || sender.frameId===0);
   if(!extensionPage && !pageRequest)return false;
-  const uiTypes=['TAB_STATS','GET_STATS','RESET_STATS','GET_SETTINGS','SET_SETTINGS','UPDATE_LIST','RESET_LIST','GET_LOGS','CLEAR_LOGS'];
+  const uiTypes=['TAB_STATS','GET_STATS','RESET_STATS','GET_SETTINGS','SET_SETTINGS','UPDATE_LIST','RESET_LIST','GET_LOGS','CLEAR_LOGS','START_PICKER'];
   if(!pageRequest && !uiTypes.includes(message?.type))return false;
   if(message.type==='PAGE_POLICY'){pagePolicy(message,sender).then(result=>respond({ok:true,...result}),error=>respond({ok:false,error:error.message}));return true;}
+  // Outside the queue: starting the picker makes the page ask for its policy and strings, which wait for the queue.
+  if(message.type==='START_PICKER'){chrome.tabs.get(message.tabId).then(tab=>startPicker(tab,false)).then(()=>respond({ok:true}),error=>respond({ok:false,error:error.message}));return true;}
   enqueue(async()=>{
     const state=await readState();
     if(message.type==='LOAD_PICKER'){await chrome.scripting.executeScript({target:{tabId:sender.tab.id,frameIds:[0]},world:'ISOLATED',files:['common.js','picker.js']});return {};}
@@ -507,11 +520,11 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
     }
     if(message.type==='TAB_STATS'){if(!Number.isInteger(message.tabId) || message.tabId<0)throw new Error(I18N.t('bg_invalid_tab'));return {stats:await tabStats(message.tabId)};}
     if(message.type==='GET_STATS')return {stats:(await statsTask(()=>syncStats(3000))).stats};
-    if(message.type==='RESET_STATS'){const stats={total:0,since:new Date().toISOString(),days:{},sites:{}};await chrome.storage.local.set({stats});return {stats};}
+    if(message.type==='RESET_STATS')return {stats:await statsTask(async()=>{const stats={total:0,since:new Date().toISOString(),days:{},sites:{}};await chrome.storage.local.set({stats});return stats;})};
     if(message.type==='GET_LOGS')return {logs:logs.filter(x=>!Number.isInteger(message.tabId) || x.tabId===message.tabId),logging:state.settings.logging};
     if(message.type==='CLEAR_LOGS'){logs=[];clearTimeout(flushTimer);await chrome.storage.session.remove('diagnosticLogs');return {logs:[]};}
     if(message.type==='GET_SETTINGS'){return {settings:state.settings,info:await info(state)};}
-    if(message.type==='SET_SETTINGS'){const settings=await save(message.settings,state);return {settings,info:await info(state)};}
+    if(message.type==='SET_SETTINGS'){const settings=await save(message.base?A.merge(A.clean(message.base),A.clean(message.settings),state.settings):message.settings,state);return {settings,info:await info(state)};}
     if(message.type==='UPDATE_LIST')return await updateList(state);
     if(message.type==='RESET_LIST'){
       try{await applySettings(state.settings,null);await chrome.storage.local.remove(['listCache','updateMeta']);}

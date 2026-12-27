@@ -42,3 +42,4 @@ try{
  }
  await writeFile(path.join(testDirectory,`reading-${label}.json`),JSON.stringify({label,extensionVersion:report.extensionVersion,shadowFilteringSHA256:report.shadowFilteringSHA256,startedAt:report.startedAt,browser:report.browser.product,defaultSettings:report.settings.settings,results:report.sites,note:'Anonymous public reading smoke checks; request failures are not counts of ads. No account, login, payments or video playback were tested.'},null,2));
 }finally{ws?.close();chrome.kill('SIGTERM');}
+process.exit(0); // A lingering Chrome helper can hold the pipe open.

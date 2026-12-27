@@ -3,6 +3,14 @@
 每一版的完整說明與量測數據在 [`docs/changes/`](docs/changes/)。
 Full notes and measurements for each version are in [`docs/changes/`](docs/changes/).
 
+## 5.7.0 — 2026-12-27
+- 第一次造訪不再誤藏內容：過濾清單要求關閉通用隱藏的 1,461 個網站，從第一次打開就排除。
+- 設定不再互相覆蓋：設定頁、彈出視窗與右鍵隱藏同時改設定時會合併。
+- 彈出視窗新增「復原上次隱藏的元素」。
+- 新增 116 條網頁資料修正規則（Facebook、HK01、愛奇藝、手機版 YouTube 等），過濾清單更新到 2026-12-27。
+- Generic hiding now stays off from the first visit on 1,461 sites whose lists switch it off; settings changed in two places are merged instead of overwritten; the popup can undo the last hidden element; 116 page-data rules added (Facebook, HK01, iQIYI, mobile YouTube); lists updated to 2026-12-27.
+- [詳細 · Details](docs/changes/CHANGES-5.7.0.md)
+
 ## 5.6.6 — 2026-11-17
 - 修正索引改存成 JSON 裡的 base64 文字（原本是 `.bin` 二進位檔），因為 Opera 商店拒收二進位檔。攔截內容不變，載入多花約 0.15 ms。
 - The fix index is stored as base64 text in JSON instead of a `.bin` file, because the Opera store rejects binary files. Blocking is unchanged.

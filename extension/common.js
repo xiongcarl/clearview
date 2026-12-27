@@ -76,6 +76,20 @@ globalThis.AdShield = (() => {
       siteModes: [...new Map(siteModes.map(x => [x.host,{host:x.host,mode:x.mode}])).values()].slice(0,50),
       cosmeticRules: [...new Map(cosmeticRules.map(x => [x.host+'\n'+x.selector,{host:x.host,selector:x.selector.trim()}])).values()].slice(0,300)};
   }
+  // Applies what changed between base and next to current, so a page that loaded the settings a
+  // while ago saves its own edits without undoing ones made elsewhere since. Lists merge per entry.
+  function merge(base,next,current){
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);const result={...current};
+    for(const key of Object.keys(next)){
+      if(same(base[key],next[key]))continue;
+      if(Array.isArray(next[key])){
+        const text=list=>new Set(list.map(x=>JSON.stringify(x)));const before=text(base[key]),after=text(next[key]),now=text(current[key]);
+        result[key]=[...current[key].filter(x=>{const id=JSON.stringify(x);return after.has(id) || !before.has(id);}),...next[key].filter(x=>{const id=JSON.stringify(x);return !before.has(id) && !now.has(id);})];
+      }else if(key==='webFilters')result[key]=Object.fromEntries(Object.entries(next[key]).map(([id,on])=>[id,on===base[key][id]?current[key][id]:on]));
+      else result[key]=next[key];
+    }
+    return clean(result);
+  }
   const entities=new Map();
   function entityFor(host){if(entities.has(host))return entities.get(host);const suffix=globalThis.AdShieldDomainUtils?.getPublicSuffix(host,{allowPrivateDomains:false});const value=suffix && host.length>suffix.length?host.slice(0,-suffix.length-1):'';if(entities.size>=256)entities.delete(entities.keys().next().value);entities.set(host,value);return value;}
   function isListed(host,list){return !!host && list.some(domain=>{if(domain.endsWith('.*')){const entity=entityFor(host);const name=domain.slice(0,-2);return entity===name || entity.endsWith('.'+name);}return host===domain || host.endsWith('.'+domain);});}
@@ -144,5 +158,5 @@ globalThis.AdShield = (() => {
     if(!Number.isInteger(declared) || declared<5000 || declared>150000 || entries.length!==declared || entries.some(x=>!validDomain(x) || !x.includes('.'))) throw new Error(globalThis.I18N?I18N.t('bg_list_invalid'):'Invalid list');
     return {domains:[...new Set([...entries,...CORE_DOMAINS])].sort(), sourceVersion:text.match(/^# Version:\s*(.+)$/m)?.[1] || '',sourceCount:declared};
   }
-  return {entityFor,usesStrict,pageFiles,genericFiles,fixFiles,LIST_URL,SUPPORT_URL,IS_FIREFOX,MODES,CORE_DOMAINS,RESTRICTED_THIRD_PARTY,validDomain,hostname,normalizeDomain,safeFilterSelector,safeSelector,selectorChain,scopedSelector,clean,isListed,modeFor,patterns,scripts,domainRules,dynamicRules,parseList};
+  return {entityFor,usesStrict,pageFiles,genericFiles,fixFiles,LIST_URL,SUPPORT_URL,IS_FIREFOX,MODES,CORE_DOMAINS,RESTRICTED_THIRD_PARTY,validDomain,hostname,normalizeDomain,safeFilterSelector,safeSelector,selectorChain,scopedSelector,clean,merge,isListed,modeFor,patterns,scripts,domainRules,dynamicRules,parseList};
 })();

@@ -18,10 +18,12 @@ for(const id of Object.keys(db)){
 }
 const variants=[{easylist:true,easyprivacy:true,chinese:true,annoyances:false,fixes:true},{easylist:true,easyprivacy:true,chinese:true,annoyances:true,fixes:true},{easylist:false,easyprivacy:false,chinese:true,annoyances:false,fixes:false}];
 const same=(a,b)=>a.size===b.size && [...a].every(x=>b.has(x));
+// SHARD=2/6 checks every sixth host starting at the third, so parallel runs cover the full set.
+const [shard,shards]=(process.env.SHARD || '0/1').split('/').map(Number);const own=[...hosts].filter((_,i)=>i%shards===shard);
 let checked=0,offHosts=0;
 for(const enabled of variants){
   const staticSet=new Set([...generic.base,...Object.keys(db).filter(id=>enabled[id]).flatMap(id=>generic[id])]);
-  for(const host of hosts){
+  for(const host of own){
     if(!A.validDomain(host))continue;
     const selection=W.policy(host,db,enabled,ext);
     const permitted=s=>!selection.generic && !selection.exceptions.has(s);

@@ -44,7 +44,9 @@ try{
  const urls=domains.map(domain=>`https://${domain}:${port}/service-probe.txt`);
  const fetchURL=(url,session=p.sessionId)=>evaluate(session,`fetch(${JSON.stringify(url)},{cache:'no-store'}).then(r=>r.text()).catch(()=>'BLOCKED')`);
  await settings({strictThirdParty:false});
- for(const url of urls)check('Default compatibility retains '+new URL(url).hostname,await fetchURL(url),'resource-ok');
+ // Some of these joined the default block list in 5.6.3 (local-rules.json, rule 5).
+ const always=new Set(JSON.parse(await readFile(path.join(root,'data/local-rules.json'),'utf8')).find(rule=>rule.id===5).condition.requestDomains);
+ for(const url of urls)check('Default compatibility for '+new URL(url).hostname,await fetchURL(url),always.has(new URL(url).hostname)?'BLOCKED':'resource-ok');
  await settings({strictThirdParty:true});
  for(const url of urls){const key=new URL(url).host+new URL(url).pathname,before=hits.get(key)||0;check('Strict third-party restriction '+new URL(url).hostname,await fetchURL(url),'BLOCKED');check('No request reaches origin '+new URL(url).hostname,(hits.get(key)||0)-before,0);}
  for(const domain of ['quantcast.com.example.test','widget.intercom.io.example.test','cdn.cookielaw.org.example.test'])check('Lookalike normal host preserved '+domain,await fetchURL(`https://${domain}:${port}/service-probe.txt`),'resource-ok');
@@ -54,13 +56,13 @@ try{
  for(const url of urls)check('Manual allow overrides '+new URL(url).hostname,await fetchURL(url),'resource-ok');
  await settings({strictThirdParty:true,compatSites:['normal.example.test']});
  await send('Page.navigate',{url:`https://normal.example.test:${port}/?compat`},p.sessionId);await until(p.sessionId,"document.readyState==='complete'");
- for(const url of urls)check('Compatibility restores '+new URL(url).hostname,await fetchURL(url),'resource-ok');
+ for(const url of urls)check('Compatibility for '+new URL(url).hostname,await fetchURL(url),always.has(new URL(url).hostname)?'BLOCKED':'resource-ok'); // Third-party ad networks stay blocked in this mode.
  await settings({strictThirdParty:true,whitelist:['normal.example.test']});
  for(const url of urls)check('Site pause restores '+new URL(url).hostname,await fetchURL(url),'resource-ok');
  await settings({strictThirdParty:true,enabled:false});
  for(const url of urls)check('Global pause restores '+new URL(url).hostname,await fetchURL(url),'resource-ok');
  await settings({strictThirdParty:false});
- for(const url of urls)check('Turning option off restores '+new URL(url).hostname,await fetchURL(url),'resource-ok');
+ for(const url of urls)check('Turning option off for '+new URL(url).hostname,await fetchURL(url),always.has(new URL(url).hostname)?'BLOCKED':'resource-ok');
  await writeFile(path.join(out,'third-party-services-results.json'),JSON.stringify({version:JSON.parse(await readFile(path.join(root,'manifest.json'),'utf8')).version,baseline,checks:results.length,passed:results.filter(x=>x.pass).length,results},null,2)+'\n');
  console.log(`${results.filter(x=>x.pass).length}/${results.length} third-party service checks passed.`);
 }finally{
