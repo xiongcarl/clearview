@@ -337,7 +337,8 @@ function targetDisappeared(error,target){
   return !!(target.documentIds?.some(id=>text===`No document with id ${id} in tab with id ${target.tabId}`) ||
     text===`No tab with id: ${target.tabId}` || text===`No tab with id: ${target.tabId}.` ||
     target.frameIds?.some(id=>text===`No frame with id ${id} in tab with id ${target.tabId}`) ||
-    /^Frame with ID \d+ was removed\.$/.test(text));
+    // A blocked or failed frame holds Chrome's own error page: nothing to inject into.
+    /^Frame with ID \d+ (?:was removed\.|is showing error page)$/.test(text));
 }
 async function injectionCancelled(error,target){
   if(targetDisappeared(error,target))return true;

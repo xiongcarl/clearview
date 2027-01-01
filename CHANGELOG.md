@@ -3,6 +3,10 @@
 每一版的完整說明與量測數據在 [`docs/changes/`](docs/changes/)。
 Full notes and measurements for each version are in [`docs/changes/`](docs/changes/).
 
+## 未發布 · Unreleased
+- 重新載入擴充功能時，已被擋掉的廣告框架不再在擴充功能頁留下「Frame with ID … is showing error page」錯誤。
+- Reloading the extension no longer logs "Frame with ID … is showing error page" for ad frames that were already blocked.
+
 ## 5.7.0 — 2026-12-27
 - 第一次造訪不再誤藏內容：過濾清單要求關閉通用隱藏的 1,461 個網站，從第一次打開就排除。
 - 設定不再互相覆蓋：設定頁、彈出視窗與右鍵隱藏同時改設定時會合併。

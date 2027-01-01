@@ -330,6 +330,17 @@ try{
   check('Next document receives filtering after the aborted jobs',await evaluate(rs,"getComputedStyle(document.querySelector('ins')).display"),'none');
   const recovered=await evaluate(popup.sessionId,"chrome.runtime.sendMessage({type:'GET_SETTINGS'})");
   check('Settings queue remains usable after stale and genuine failures',recovered.ok,true);
+  // A blocked ad frame stays in the tab as a Chrome error page. Preparing open tabs
+  // (install, reload, re-enable) must skip it silently and still serve the live page.
+  await evaluate(rs,`new Promise(done=>{const f=document.createElement('iframe');f.onload=()=>done(true);f.src=${JSON.stringify(ad+'?error-frame')};document.body.append(f);})`);
+  const errorFrame=await evaluate(raceWorkerSession,`chrome.webNavigation.getAllFrames({tabId:${raceTabId}}).then(async frames=>{
+    const frame=frames.find(x=>x.url.includes('error-frame'));if(!frame)return 'missing';
+    return chrome.scripting.executeScript({target:{tabId:${raceTabId},documentIds:[frame.documentId]},func:()=>1}).then(()=>'injected',error=>error.message);
+  })`);
+  check('Blocked frame produces the real Chrome error-page rejection',/^Frame with ID \d+ is showing error page$/.test(errorFrame)||errorFrame,true);
+  workerErrors.length=0;
+  await evaluate(raceWorkerSession,"preparePopupObservers({enabled:true,popupMode:'strict',whitelist:[]}).then(()=>true)");
+  check('Preparing a tab with a blocked frame does not become an extension error',workerErrors,[]);
   await send('Target.closeTarget',{targetId:racePage.targetId});
   await settings(defaults);
 
